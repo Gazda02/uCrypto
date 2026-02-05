@@ -1,0 +1,15 @@
+[project]
+name = "vaultapp"
+version = "0.1.0"
+description = "Qt6 + Python password vault"
+readme = "README.md"
+requires-python = ">=3.14"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0"
+]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
