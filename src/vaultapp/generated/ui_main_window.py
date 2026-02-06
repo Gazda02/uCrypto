@@ -73,6 +73,7 @@ class Ui_MainWindow(object):
 
         self.add_file_button = QPushButton(self.file_tree_widget)
         self.add_file_button.setObjectName(u"add_file_button")
+        self.add_file_button.setEnabled(False)
 
         self.horizontalLayout_2.addWidget(self.add_file_button)
 
