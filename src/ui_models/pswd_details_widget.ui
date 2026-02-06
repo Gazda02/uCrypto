@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>pswd_manager_widget</class>
- <widget class="QWidget" name="pswd_manager_widget">
+ <class>PswdDetailsWidget</class>
+ <widget class="QWidget" name="PswdDetailsWidget">
   <property name="geometry">
    <rect>
     <x>0</x>

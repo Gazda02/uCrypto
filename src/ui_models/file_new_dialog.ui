@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>new_file_dialog</class>
- <widget class="QDialog" name="new_file_dialog">
+ <class>FileNewDialog</class>
+ <widget class="QDialog" name="FileNewDialog">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -57,7 +57,7 @@
    <item row="0" column="0">
     <widget class="QStackedWidget" name="stackedWidget">
      <property name="currentIndex">
-      <number>0</number>
+      <number>3</number>
      </property>
      <widget class="QWidget" name="master_pswd_page">
       <layout class="QVBoxLayout" name="verticalLayout_6">
@@ -188,7 +188,7 @@
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_7">
           <item>
-           <widget class="QRadioButton" name="low_radioButton">
+           <widget class="QRadioButton" name="low_radio_button">
             <property name="toolTip">
              <string>time: 2, memory: 64MB, parallelism: 1</string>
             </property>
@@ -201,7 +201,7 @@
            </widget>
           </item>
           <item>
-           <widget class="QRadioButton" name="medium_radioButton">
+           <widget class="QRadioButton" name="medium_radio_button">
             <property name="toolTip">
              <string>time: 3, memory: 128MB, parallelism: 2</string>
             </property>
@@ -211,7 +211,7 @@
            </widget>
           </item>
           <item>
-           <widget class="QRadioButton" name="high_radioButton">
+           <widget class="QRadioButton" name="high_radio_button">
             <property name="toolTip">
              <string>time: 4, memory: 256MB, parallelism: 2</string>
             </property>
@@ -221,7 +221,7 @@
            </widget>
           </item>
           <item>
-           <widget class="QRadioButton" name="ultra_radioButton">
+           <widget class="QRadioButton" name="ultra_radio_button">
             <property name="toolTip">
              <string>time: 6, memory: 512MB, parallelism: 4</string>
             </property>
@@ -231,7 +231,7 @@
            </widget>
           </item>
           <item>
-           <widget class="QRadioButton" name="custom_radioButton">
+           <widget class="QRadioButton" name="custom_radio_button">
             <property name="toolTip">
              <string>set your own Argon parameters</string>
             </property>
@@ -268,7 +268,7 @@
      <widget class="QWidget" name="custom_parameters_page">
       <layout class="QGridLayout" name="gridLayout_4">
        <item row="9" column="1">
-        <widget class="QSlider" name="horizontalSlider_3">
+        <widget class="QSlider" name="parallelism_slider">
          <property name="minimum">
           <number>1</number>
          </property>
@@ -277,6 +277,9 @@
          </property>
          <property name="orientation">
           <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="tickInterval">
+          <number>1</number>
          </property>
         </widget>
        </item>
@@ -294,7 +297,7 @@
         </spacer>
        </item>
        <item row="6" column="2">
-        <widget class="QLineEdit" name="lineEdit_2">
+        <widget class="QLineEdit" name="memory_cost_edit">
          <property name="maximumSize">
           <size>
            <width>35</width>
@@ -307,7 +310,7 @@
         </widget>
        </item>
        <item row="9" column="2">
-        <widget class="QLineEdit" name="lineEdit_3">
+        <widget class="QLineEdit" name="parallelism_edit">
          <property name="maximumSize">
           <size>
            <width>35</width>
@@ -346,7 +349,7 @@
         </spacer>
        </item>
        <item row="3" column="2">
-        <widget class="QLineEdit" name="lineEdit">
+        <widget class="QLineEdit" name="time_cost_edit">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
            <horstretch>10</horstretch>
@@ -362,7 +365,7 @@
         </widget>
        </item>
        <item row="6" column="1">
-        <widget class="QSlider" name="horizontalSlider_2">
+        <widget class="QSlider" name="memory_cost_slider">
          <property name="minimum">
           <number>8</number>
          </property>
@@ -371,6 +374,9 @@
          </property>
          <property name="orientation">
           <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+         <property name="tickInterval">
+          <number>8</number>
          </property>
         </widget>
        </item>
@@ -423,7 +429,7 @@
         </spacer>
        </item>
        <item row="3" column="1">
-        <widget class="QSlider" name="horizontalSlider">
+        <widget class="QSlider" name="time_cost_slider">
          <property name="minimum">
           <number>1</number>
          </property>
@@ -433,24 +439,27 @@
          <property name="orientation">
           <enum>Qt::Orientation::Horizontal</enum>
          </property>
+         <property name="tickInterval">
+          <number>1</number>
+         </property>
         </widget>
        </item>
        <item row="8" column="1">
-        <widget class="QLabel" name="label_6">
+        <widget class="QLabel" name="parallelism_label">
          <property name="text">
           <string>Parallelism</string>
          </property>
         </widget>
        </item>
        <item row="2" column="1">
-        <widget class="QLabel" name="label">
+        <widget class="QLabel" name="time_cost_label">
          <property name="text">
           <string>Time cost</string>
          </property>
         </widget>
        </item>
        <item row="5" column="1">
-        <widget class="QLabel" name="label_5">
+        <widget class="QLabel" name="memory_cost_label">
          <property name="text">
           <string>Memory cost [MB]</string>
          </property>
@@ -496,14 +505,14 @@
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_4">
           <item>
-           <widget class="QRadioButton" name="by_system_radioButton">
+           <widget class="QRadioButton" name="by_system_radio_button">
             <property name="text">
              <string>by system</string>
             </property>
            </widget>
           </item>
           <item>
-           <widget class="QRadioButton" name="by_mouse_radioButton">
+           <widget class="QRadioButton" name="by_mouse_radio_button">
             <property name="text">
              <string>by mouse movement</string>
             </property>
@@ -559,7 +568,7 @@
         </spacer>
        </item>
        <item>
-        <widget class="QProgressBar" name="progressBar">
+        <widget class="QProgressBar" name="progress_bar">
          <property name="value">
           <number>24</number>
          </property>
@@ -605,9 +614,9 @@
         </spacer>
        </item>
        <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_2">
+        <layout class="QHBoxLayout" name="encrypt_button_layout">
          <item>
-          <widget class="QPushButton" name="pushButton">
+          <widget class="QPushButton" name="encrypt_button">
            <property name="sizePolicy">
             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
              <horstretch>50</horstretch>
@@ -641,7 +650,7 @@
         </spacer>
        </item>
        <item>
-        <widget class="QProgressBar" name="progressBar_2">
+        <widget class="QProgressBar" name="encrypt_progress_bar">
          <property name="value">
           <number>24</number>
          </property>
