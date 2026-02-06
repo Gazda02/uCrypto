@@ -10,8 +10,8 @@ from vaultapp.models import EntropyResult
 
 
 class MouseEntropyCollector(QObject):
-    progress_changed = Signal(int)          # 0-100
-    entropy_ready = Signal(EntropyResult)   # gotowe bajty
+    progress_changed = Signal(int)
+    entropy_ready = Signal(EntropyResult)
     stopped = Signal()
 
     def __init__(self, target_bytes: int = 32, min_distance_px: int = 1000, parent=None) -> None:
