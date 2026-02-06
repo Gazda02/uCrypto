@@ -15,10 +15,11 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QDialog, QGridLayout, QGroupBox,
-    QHBoxLayout, QLabel, QLineEdit, QProgressBar,
-    QPushButton, QRadioButton, QSizePolicy, QSlider,
-    QSpacerItem, QStackedWidget, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QButtonGroup, QDialog, QGridLayout,
+    QGroupBox, QHBoxLayout, QLabel, QLineEdit,
+    QProgressBar, QPushButton, QRadioButton, QSizePolicy,
+    QSlider, QSpacerItem, QStackedWidget, QVBoxLayout,
+    QWidget)
 
 class Ui_FileNewDialog(object):
     def setupUi(self, FileNewDialog):
@@ -124,37 +125,44 @@ class Ui_FileNewDialog(object):
 
         self.verticalLayout_8.addItem(self.verticalSpacer_12)
 
-        self.select_parameters = QGroupBox(self.parameters_page)
-        self.select_parameters.setObjectName(u"select_parameters")
-        self.verticalLayout_7 = QVBoxLayout(self.select_parameters)
+        self.select_parameters_box = QGroupBox(self.parameters_page)
+        self.select_parameters_box.setObjectName(u"select_parameters_box")
+        self.verticalLayout_7 = QVBoxLayout(self.select_parameters_box)
         self.verticalLayout_7.setObjectName(u"verticalLayout_7")
-        self.low_radio_button = QRadioButton(self.select_parameters)
+        self.low_radio_button = QRadioButton(self.select_parameters_box)
+        self.parameters_button_group = QButtonGroup(FileNewDialog)
+        self.parameters_button_group.setObjectName(u"parameters_button_group")
+        self.parameters_button_group.addButton(self.low_radio_button)
         self.low_radio_button.setObjectName(u"low_radio_button")
 
         self.verticalLayout_7.addWidget(self.low_radio_button)
 
-        self.medium_radio_button = QRadioButton(self.select_parameters)
+        self.medium_radio_button = QRadioButton(self.select_parameters_box)
+        self.parameters_button_group.addButton(self.medium_radio_button)
         self.medium_radio_button.setObjectName(u"medium_radio_button")
 
         self.verticalLayout_7.addWidget(self.medium_radio_button)
 
-        self.high_radio_button = QRadioButton(self.select_parameters)
+        self.high_radio_button = QRadioButton(self.select_parameters_box)
+        self.parameters_button_group.addButton(self.high_radio_button)
         self.high_radio_button.setObjectName(u"high_radio_button")
 
         self.verticalLayout_7.addWidget(self.high_radio_button)
 
-        self.ultra_radio_button = QRadioButton(self.select_parameters)
+        self.ultra_radio_button = QRadioButton(self.select_parameters_box)
+        self.parameters_button_group.addButton(self.ultra_radio_button)
         self.ultra_radio_button.setObjectName(u"ultra_radio_button")
 
         self.verticalLayout_7.addWidget(self.ultra_radio_button)
 
-        self.custom_radio_button = QRadioButton(self.select_parameters)
+        self.custom_radio_button = QRadioButton(self.select_parameters_box)
+        self.parameters_button_group.addButton(self.custom_radio_button)
         self.custom_radio_button.setObjectName(u"custom_radio_button")
 
         self.verticalLayout_7.addWidget(self.custom_radio_button)
 
 
-        self.verticalLayout_8.addWidget(self.select_parameters)
+        self.verticalLayout_8.addWidget(self.select_parameters_box)
 
         self.verticalSpacer_13 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
@@ -275,22 +283,28 @@ class Ui_FileNewDialog(object):
 
         self.verticalLayout_2.addItem(self.verticalSpacer_3)
 
-        self.salt_box = QGroupBox(self.salt_generation_page)
-        self.salt_box.setObjectName(u"salt_box")
-        self.verticalLayout_4 = QVBoxLayout(self.salt_box)
+        self.select_salt_box = QGroupBox(self.salt_generation_page)
+        self.select_salt_box.setObjectName(u"select_salt_box")
+        self.select_salt_box.setFlat(False)
+        self.select_salt_box.setCheckable(False)
+        self.verticalLayout_4 = QVBoxLayout(self.select_salt_box)
         self.verticalLayout_4.setObjectName(u"verticalLayout_4")
-        self.by_system_radio_button = QRadioButton(self.salt_box)
+        self.by_system_radio_button = QRadioButton(self.select_salt_box)
+        self.salt_button_group = QButtonGroup(FileNewDialog)
+        self.salt_button_group.setObjectName(u"salt_button_group")
+        self.salt_button_group.addButton(self.by_system_radio_button)
         self.by_system_radio_button.setObjectName(u"by_system_radio_button")
 
         self.verticalLayout_4.addWidget(self.by_system_radio_button)
 
-        self.by_mouse_radio_button = QRadioButton(self.salt_box)
+        self.by_mouse_radio_button = QRadioButton(self.select_salt_box)
+        self.salt_button_group.addButton(self.by_mouse_radio_button)
         self.by_mouse_radio_button.setObjectName(u"by_mouse_radio_button")
 
         self.verticalLayout_4.addWidget(self.by_mouse_radio_button)
 
 
-        self.verticalLayout_2.addWidget(self.salt_box)
+        self.verticalLayout_2.addWidget(self.select_salt_box)
 
         self.verticalSpacer_6 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
@@ -314,7 +328,7 @@ class Ui_FileNewDialog(object):
 
         self.progress_bar = QProgressBar(self.mouse_generation_page)
         self.progress_bar.setObjectName(u"progress_bar")
-        self.progress_bar.setValue(24)
+        self.progress_bar.setValue(0)
         self.progress_bar.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.verticalLayout_3.addWidget(self.progress_bar)
@@ -357,7 +371,7 @@ class Ui_FileNewDialog(object):
 
         self.encrypt_progress_bar = QProgressBar(self.final_page)
         self.encrypt_progress_bar.setObjectName(u"encrypt_progress_bar")
-        self.encrypt_progress_bar.setValue(24)
+        self.encrypt_progress_bar.setValue(0)
         self.encrypt_progress_bar.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.verticalLayout_5.addWidget(self.encrypt_progress_bar)
@@ -369,7 +383,7 @@ class Ui_FileNewDialog(object):
 
         self.retranslateUi(FileNewDialog)
 
-        self.stackedWidget.setCurrentIndex(2)
+        self.stackedWidget.setCurrentIndex(6)
 
 
         QMetaObject.connectSlotsByName(FileNewDialog)
@@ -383,7 +397,7 @@ class Ui_FileNewDialog(object):
         self.master_pswd_lable.setText(QCoreApplication.translate("FileNewDialog", u"Master password", None))
         self.file_name_label.setText(QCoreApplication.translate("FileNewDialog", u"File name", None))
         self.error_lable.setText(QCoreApplication.translate("FileNewDialog", u"Woops... something went wrong", None))
-        self.select_parameters.setTitle(QCoreApplication.translate("FileNewDialog", u"Select key parameters", None))
+        self.select_parameters_box.setTitle(QCoreApplication.translate("FileNewDialog", u"Select key parameters", None))
 #if QT_CONFIG(tooltip)
         self.low_radio_button.setToolTip(QCoreApplication.translate("FileNewDialog", u"time: 2, memory: 64MB, parallelism: 1", None))
 #endif // QT_CONFIG(tooltip)
@@ -408,11 +422,12 @@ class Ui_FileNewDialog(object):
 #endif // QT_CONFIG(tooltip)
         self.custom_radio_button.setText(QCoreApplication.translate("FileNewDialog", u"custom (advanced)", None))
         self.warning_lable.setText(QCoreApplication.translate("FileNewDialog", u"Higher means more protection but also more computation time", None))
+        self.memory_cost_edit.setText("")
         self.header_parameters_label.setText(QCoreApplication.translate("FileNewDialog", u"Select Argon parameters", None))
         self.parallelism_label.setText(QCoreApplication.translate("FileNewDialog", u"Parallelism", None))
         self.time_cost_label.setText(QCoreApplication.translate("FileNewDialog", u"Time cost", None))
         self.memory_cost_label.setText(QCoreApplication.translate("FileNewDialog", u"Memory cost [MB]", None))
-        self.salt_box.setTitle(QCoreApplication.translate("FileNewDialog", u"Choose salt generation", None))
+        self.select_salt_box.setTitle(QCoreApplication.translate("FileNewDialog", u"Choose salt generation", None))
         self.by_system_radio_button.setText(QCoreApplication.translate("FileNewDialog", u"by system", None))
         self.by_mouse_radio_button.setText(QCoreApplication.translate("FileNewDialog", u"by mouse movement", None))
         self.header_mouse_label.setText(QCoreApplication.translate("FileNewDialog", u"Drag mouse in random way", None))

@@ -24,7 +24,7 @@ class VaultStoreJson(IVaultStore):
         self._path = path
 
     def read(self, filename: str) -> tuple[dict[str, Any], EncryptedPayload]:
-        path = self._path / filename
+        path = self._prepare_path(filename)
 
         if not path.exists():
             raise FileNotFoundError(f"Vault file not found: {path}")
@@ -42,7 +42,7 @@ class VaultStoreJson(IVaultStore):
         )
 
     def write(self, filename: str, header: dict[str, Any], payload: EncryptedPayload) -> None:
-        path = self._path / filename
+        path = self._prepare_path(filename)
 
         data = {
             "header": header,
@@ -50,7 +50,7 @@ class VaultStoreJson(IVaultStore):
         }
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
-        tmp_path = path.with_suffix(path.suffix + ".tmp")
+        tmp_path = self._prepare_path(filename, '.json.tmp')
         tmp_path.parent.mkdir(parents=True, exist_ok=True)
 
         with tmp_path.open("w", encoding="utf-8") as f:
@@ -62,3 +62,7 @@ class VaultStoreJson(IVaultStore):
 
     def get_path(self) -> Path:
         return self._path
+
+    def _prepare_path(self, filename: str, extension: str = '.json') -> Path:
+        new_path = self._path / filename
+        return new_path.with_suffix(extension)

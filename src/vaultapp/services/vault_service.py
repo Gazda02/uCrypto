@@ -35,7 +35,24 @@ class VaultService:
             "kdf": kdf,
         }
 
-    def _encrypt_and_store(self, filename: str, *, vault: DataVault, key: bytes, header: Dict[str, Any]) -> None:
+    def _encrypt_and_store(
+            self,
+            filename: str,
+            *,
+            vault: DataVault,
+            password: str,
+            params: Argon2idKdf.Params,
+            vault_id: str) -> None:
+        try:
+            key = Argon2idKdf.derive_key(password, params)
+        except HashingError as exc:
+            raise KdfError("Key generation failed") from exc
+
+        kdf = params.to_header()
+        kdf["salt"] = b64encode(kdf["salt"]).decode("utf-8")
+
+        header = self._build_header(vault_id, kdf)
+
         try:
             plaintext = VaultSerializer.serialize(vault)
         except (TypeError, ValueError, json.JSONDecodeError) as exc:
@@ -53,8 +70,6 @@ class VaultService:
         except IOError as exc:
             raise StorageError("Storage failed") from exc
 
-
-
     def _validate_header(self, header: Dict[str, Any]) -> None:
         if header.get("format") != self.FORMAT:
             raise InvalidVaultFormatError("Invalid vault format")
@@ -67,24 +82,16 @@ class VaultService:
             *,
             vault: DataVault,
             password: str,
-            salt: bytes,
             profile: str,
             vault_id: str,
+            salt: bytes | None = None,
     ) -> None:
         try:
             params = Argon2idKdf.from_profile(profile, salt)
-            key = Argon2idKdf.derive_key(password, params)
         except ValueError as exc:
             raise KdfError(f"Unknown KDF profile: {profile}") from exc
-        except HashingError as exc:
-            raise KdfError("Key generation failed") from exc
 
-
-        kdf = params.to_header()
-        kdf["salt"] = b64encode(salt).decode("utf-8")
-
-        header = self._build_header(vault_id, kdf)
-        self._encrypt_and_store(filename, vault=vault, key=key, header=header)
+        self._encrypt_and_store(filename, vault=vault, password=password, params=params, vault_id=vault_id)
 
     def save_vault_with_params(
             self,
@@ -92,11 +99,11 @@ class VaultService:
             *,
             vault: DataVault,
             password: str,
-            salt: bytes,
             time_cost: int,
             memory_cost: int,
             parallelism: int,
             vault_id: str,
+            salt: bytes | None = None,
     ) -> None:
         try:
             params = Argon2idKdf.from_params(
@@ -105,17 +112,10 @@ class VaultService:
                 memory_cost=memory_cost,
                 parallelism=parallelism,
             )
-            key = Argon2idKdf.derive_key(password, params)
         except ValueError as exc:
             raise KdfError(f"Parameters are to low") from exc
-        except HashingError as exc:
-            raise KdfError("Key generation failed") from exc
 
-        kdf = params.to_header()
-        kdf["salt"] = b64encode(salt).decode("utf-8")
-
-        header = self._build_header(vault_id, kdf)
-        self._encrypt_and_store(filename, vault=vault, key=key, header=header)
+        self._encrypt_and_store(filename, vault=vault, password=password, params=params, vault_id=vault_id)
 
     def load_vault(self, filename: str, *, password: str) -> DataVault:
         try:

@@ -33,7 +33,7 @@ class MouseEntropyCollector(QObject):
     def start(self, widget) -> None:
         if self._running:
             return
-        self._buffer.clear()
+        self._buffer = b''
         self._last_hash = b"\x00" * 32
         self._counter = 0
         self._distance = 0.0

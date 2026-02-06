@@ -57,7 +57,7 @@
    <item row="0" column="0">
     <widget class="QStackedWidget" name="stackedWidget">
      <property name="currentIndex">
-      <number>3</number>
+      <number>6</number>
      </property>
      <widget class="QWidget" name="master_pswd_page">
       <layout class="QVBoxLayout" name="verticalLayout_6">
@@ -182,7 +182,7 @@
         </spacer>
        </item>
        <item>
-        <widget class="QGroupBox" name="select_parameters">
+        <widget class="QGroupBox" name="select_parameters_box">
          <property name="title">
           <string>Select key parameters</string>
          </property>
@@ -198,6 +198,9 @@
             <property name="text">
              <string>low</string>
             </property>
+            <attribute name="buttonGroup">
+             <string notr="true">parameters_button_group</string>
+            </attribute>
            </widget>
           </item>
           <item>
@@ -208,6 +211,9 @@
             <property name="text">
              <string>medium</string>
             </property>
+            <attribute name="buttonGroup">
+             <string notr="true">parameters_button_group</string>
+            </attribute>
            </widget>
           </item>
           <item>
@@ -218,6 +224,9 @@
             <property name="text">
              <string>high</string>
             </property>
+            <attribute name="buttonGroup">
+             <string notr="true">parameters_button_group</string>
+            </attribute>
            </widget>
           </item>
           <item>
@@ -228,6 +237,9 @@
             <property name="text">
              <string>ultra</string>
             </property>
+            <attribute name="buttonGroup">
+             <string notr="true">parameters_button_group</string>
+            </attribute>
            </widget>
           </item>
           <item>
@@ -238,6 +250,9 @@
             <property name="text">
              <string>custom (advanced)</string>
             </property>
+            <attribute name="buttonGroup">
+             <string notr="true">parameters_button_group</string>
+            </attribute>
            </widget>
           </item>
          </layout>
@@ -499,9 +514,15 @@
         </spacer>
        </item>
        <item>
-        <widget class="QGroupBox" name="salt_box">
+        <widget class="QGroupBox" name="select_salt_box">
          <property name="title">
           <string>Choose salt generation</string>
+         </property>
+         <property name="flat">
+          <bool>false</bool>
+         </property>
+         <property name="checkable">
+          <bool>false</bool>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_4">
           <item>
@@ -509,6 +530,9 @@
             <property name="text">
              <string>by system</string>
             </property>
+            <attribute name="buttonGroup">
+             <string notr="true">salt_button_group</string>
+            </attribute>
            </widget>
           </item>
           <item>
@@ -516,6 +540,9 @@
             <property name="text">
              <string>by mouse movement</string>
             </property>
+            <attribute name="buttonGroup">
+             <string notr="true">salt_button_group</string>
+            </attribute>
            </widget>
           </item>
          </layout>
@@ -570,7 +597,7 @@
        <item>
         <widget class="QProgressBar" name="progress_bar">
          <property name="value">
-          <number>24</number>
+          <number>0</number>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -652,7 +679,7 @@
        <item>
         <widget class="QProgressBar" name="encrypt_progress_bar">
          <property name="value">
-          <number>24</number>
+          <number>0</number>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -670,4 +697,8 @@
  </widget>
  <resources/>
  <connections/>
+ <buttongroups>
+  <buttongroup name="salt_button_group"/>
+  <buttongroup name="parameters_button_group"/>
+ </buttongroups>
 </ui>

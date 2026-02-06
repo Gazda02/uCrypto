@@ -1,6 +1,8 @@
 from __future__ import annotations
 
-from pathlib import Path
+import random
+from datetime import datetime
+from uuid import uuid4
 
 from PySide6.QtWidgets import QDialog
 
@@ -41,6 +43,8 @@ class FileNewDialog(QDialog):
     def _connect_signals(self) -> None:
         self.ui.prev_button.clicked.connect(self._on_prev)
         self.ui.next_button.clicked.connect(self._on_next)
+
+        self.ui.encrypt_button.clicked.connect(self._on_encrypt_clicked)
 
         self.ui.file_name_edit.textChanged.connect(self._update_buttons)
         self.ui.master_pswd_edit.textChanged.connect(self._update_buttons)
@@ -136,3 +140,58 @@ class FileNewDialog(QDialog):
         self._mouse_entropy = result.data
         self._entropy_done = True
         self._update_buttons()
+
+    def _on_encrypt_clicked(self) -> None:
+        self.ui.encrypt_progress_bar.setValue(0)
+        filename = self.ui.file_name_edit.text().strip()
+        password = self.ui.master_pswd_edit.text()
+        entries = self._file_edit_widget.get_entry_list()
+        vault_id = str(uuid4())
+
+        vault = DataVault(
+            vault_uuid=vault_id,
+            revision=1,
+            updated_at=str(datetime.now()),
+            entries=entries,
+        )
+
+        salt = None if self.ui.by_system_radio_button.isChecked() else self._mouse_entropy
+
+        self.ui.encrypt_progress_bar.setValue(random.randint(40, 70))
+
+        if self.ui.custom_radio_button.isChecked():
+            time_cost = int(self.ui.time_cost_edit.text())
+            memory_cost = int(self.ui.memory_cost_edit.text()) * 1_000
+            parallelism = int(self.ui.parallelism_edit.text())
+
+            self.vault_service.save_vault_with_params(
+                filename,
+                vault=vault,
+                password=password,
+                salt=salt,
+                time_cost=time_cost,
+                memory_cost=memory_cost,
+                parallelism=parallelism,
+                vault_id=vault_id,
+            )
+        else:
+            profile = self._selected_profile()
+            self.vault_service.save_vault_with_profile(
+                filename,
+                vault=vault,
+                password=password,
+                salt=salt,
+                profile=profile,
+                vault_id=vault_id,
+            )
+
+        self.ui.encrypt_progress_bar.setValue(100)
+
+    def _selected_profile(self) -> str:
+        checked = self.ui.parameters_button_group.checkedButton()
+        if not checked:
+            return 'None'
+
+        return checked.objectName().split('_')[0]
+
+

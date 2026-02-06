@@ -3,6 +3,8 @@ from typing import Any
 
 from argon2.low_level import Type, hash_secret_raw
 
+from vaultapp.utils import generate_salt
+
 
 class Argon2idKdf:
     PROFILES: dict[str, dict[str, int]] = {
@@ -33,7 +35,7 @@ class Argon2idKdf:
             }
 
     @classmethod
-    def from_profile(cls, profile: str, salt: bytes) -> "Argon2idKdf.Params":
+    def from_profile(cls, profile: str, salt: bytes | None) -> "Argon2idKdf.Params":
         key = profile.lower().strip()
 
         if key not in cls.PROFILES:
@@ -51,12 +53,15 @@ class Argon2idKdf:
     @classmethod
     def from_params(
         cls,
-        salt: bytes,
+        salt: bytes | None,
         *,
         time_cost: int = 2,
         memory_cost: int = 65536,
         parallelism: int = 1,
     ) -> "Argon2idKdf.Params":
+
+        if salt is None or len(salt) < 16:
+            salt = generate_salt(16)
 
         cls.validate(time_cost, memory_cost, parallelism)
         return cls.Params(
