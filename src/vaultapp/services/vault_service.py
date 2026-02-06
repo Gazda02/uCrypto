@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import binascii
 import json
-from binascii import Incomplete
+from pathlib import Path
 from typing import Any, Dict
 from base64 import b64encode, b64decode
 
@@ -35,7 +35,7 @@ class VaultService:
             "kdf": kdf,
         }
 
-    def _encrypt_and_store(self, vault: DataVault, *, key: bytes, header: Dict[str, Any]) -> None:
+    def _encrypt_and_store(self, filename: str, *, vault: DataVault, key: bytes, header: Dict[str, Any]) -> None:
         try:
             plaintext = VaultSerializer.serialize(vault)
         except (TypeError, ValueError, json.JSONDecodeError) as exc:
@@ -45,7 +45,7 @@ class VaultService:
 
         try:
             payload = AesGcmEncryptor(key).encrypt(plaintext, aad=aad)
-            self._store.write(header, payload)
+            self._store.write(filename, header, payload)
         except (TypeError, ValueError) as exc:
             raise EncryptionError("Encryption failed") from exc
         except FileNotFoundError as exc:
@@ -62,13 +62,14 @@ class VaultService:
             raise InvalidVaultVersionError("Unsupported vault version")
 
     def save_vault_with_profile(
-        self,
-        vault: DataVault,
-        *,
-        password: str,
-        salt: bytes,
-        profile: str,
-        vault_id: str,
+            self,
+            filename: str,
+            *,
+            vault: DataVault,
+            password: str,
+            salt: bytes,
+            profile: str,
+            vault_id: str,
     ) -> None:
         try:
             params = Argon2idKdf.from_profile(profile, salt)
@@ -83,18 +84,19 @@ class VaultService:
         kdf["salt"] = b64encode(salt).decode("utf-8")
 
         header = self._build_header(vault_id, kdf)
-        self._encrypt_and_store(vault, key=key, header=header)
+        self._encrypt_and_store(filename, vault=vault, key=key, header=header)
 
     def save_vault_with_params(
-        self,
-        vault: DataVault,
-        *,
-        password: str,
-        salt: bytes,
-        time_cost: int,
-        memory_cost: int,
-        parallelism: int,
-        vault_id: str,
+            self,
+            filename: str,
+            *,
+            vault: DataVault,
+            password: str,
+            salt: bytes,
+            time_cost: int,
+            memory_cost: int,
+            parallelism: int,
+            vault_id: str,
     ) -> None:
         try:
             params = Argon2idKdf.from_params(
@@ -113,11 +115,11 @@ class VaultService:
         kdf["salt"] = b64encode(salt).decode("utf-8")
 
         header = self._build_header(vault_id, kdf)
-        self._encrypt_and_store(vault, key=key, header=header)
+        self._encrypt_and_store(filename, vault=vault, key=key, header=header)
 
-    def load_vault(self, *, password: str) -> DataVault:
+    def load_vault(self, filename: str, *, password: str) -> DataVault:
         try:
-            header, payload = self._store.read()
+            header, payload = self._store.read(filename)
         except FileNotFoundError as exc:
             raise NotFoundError("File not found") from exc
         except OSError as exc:
@@ -155,3 +157,6 @@ class VaultService:
             return VaultSerializer.deserialize(plaintext)
         except (TypeError, ValueError, json.JSONDecodeError) as exc:
             raise SerializationError('Serialization failed') from exc
+
+    def get_path(self) -> Path:
+        return self._store.get_path()

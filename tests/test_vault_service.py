@@ -1,21 +1,26 @@
 import pytest
 from cryptography.exceptions import InvalidTag
 
+from vaultapp.errors import InvalidVaultFormatError, InvalidVaultVersionError
 from vaultapp.models import DataVault, Entry
 from vaultapp.services.vault_service import InvalidPasswordError, VaultService
+from vaultapp.storage import IVaultStore
 
 
-class DummyStore:
+class DummyStore(IVaultStore):
     def __init__(self) -> None:
         self.header = None
         self.payload = None
 
-    def write(self, header, payload) -> None:
+    def write(self, filename, header, payload):
         self.header = header
         self.payload = payload
 
-    def read(self):
+    def read(self, filename):
         return self.header, self.payload
+
+    def get_path(self):
+        pass
 
 
 class DummyParams:
@@ -69,10 +74,15 @@ def vault_fixture() -> DataVault:
         ],
     )
 
+@pytest.fixture
+def filename_fixture() -> str:
+    return "filename-001.json"
 
-def test_save_vault_with_profile_writes_header(monkeypatch, vault_fixture):
+
+def test_save_vault_with_profile_writes_header(monkeypatch, vault_fixture, filename_fixture):
     store = DummyStore()
     service = VaultService(store)
+    filename = filename_fixture
 
     def from_profile(profile, salt):
         return DummyParams(salt)
@@ -86,7 +96,8 @@ def test_save_vault_with_profile_writes_header(monkeypatch, vault_fixture):
 
     vault = vault_fixture
     service.save_vault_with_profile(
-        vault,
+        filename,
+        vault=vault,
         password="secret",
         salt=b"\x01" * 16,
         profile="medium",
@@ -100,30 +111,33 @@ def test_save_vault_with_profile_writes_header(monkeypatch, vault_fixture):
     assert store.payload == b"payload"
 
 
-def test_load_vault_invalid_format(monkeypatch):
+def test_load_vault_invalid_format(monkeypatch, filename_fixture):
     store = DummyStore()
+    filename = filename_fixture
     store.header = {"format": "bad", "version": 1, "kdf": {}}
     store.payload = b"payload"
 
     service = VaultService(store)
 
-    with pytest.raises(ValueError, match="Invalid vault format"):
-        service.load_vault(password="secret")
+    with pytest.raises(InvalidVaultFormatError, match="Invalid vault format"):
+        service.load_vault(filename, password="secret")
 
 
-def test_load_vault_invalid_version(monkeypatch):
+def test_load_vault_invalid_version(monkeypatch, filename_fixture):
     store = DummyStore()
+    filename = filename_fixture
     store.header = {"format": "qtpy-vault", "version": 2, "kdf": {}}
     store.payload = b"payload"
 
     service = VaultService(store)
 
-    with pytest.raises(ValueError, match="Unsupported vault version"):
-        service.load_vault(password="secret")
+    with pytest.raises(InvalidVaultVersionError, match="Unsupported vault version"):
+        service.load_vault(filename, password="secret")
 
 
-def test_load_vault_invalid_password_maps_invalidtag(monkeypatch):
+def test_load_vault_invalid_password_maps_invalidtag(monkeypatch, filename_fixture):
     store = DummyStore()
+    filename = filename_fixture
     store.header = {
         "format": "qtpy-vault",
         "version": 1,
@@ -153,4 +167,4 @@ def test_load_vault_invalid_password_maps_invalidtag(monkeypatch):
     service = VaultService(store)
 
     with pytest.raises(InvalidPasswordError, match="Invalid password"):
-        service.load_vault(password="secret")
+        service.load_vault(filename, password="secret")

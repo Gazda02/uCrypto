@@ -6,14 +6,15 @@ from PySide6.QtWidgets import QDialog
 
 from vaultapp.generated.ui_file_new_dialog import Ui_FileNewDialog
 from vaultapp.models import DataVault
+from vaultapp.services.vault_service import VaultService
 from vaultapp.ui.file_edit_widget import FileEditWidget
 from vaultapp.crypto.mouse_entropy import MouseEntropyCollector
 
 
 class FileNewDialog(QDialog):
-    def __init__(self, path: Path, parent=None) -> None:
+    def __init__(self, vault_service: VaultService, parent=None) -> None:
         super().__init__(parent)
-        self.path = path
+        self.vault_service = vault_service
 
         self.ui = Ui_FileNewDialog()
         self.ui.setupUi(self)

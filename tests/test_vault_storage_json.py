@@ -8,11 +8,16 @@ from vaultapp.storage.vault_store import VaultStoreJson
 
 @pytest.fixture
 def store_fixture(tmp_path: Path) -> VaultStoreJson:
-    path = tmp_path / "vault.json"
+    path = tmp_path
     return VaultStoreJson(path)
 
-def test_vault_store_write_read(store_fixture):
+@pytest.fixture
+def filename_fixture() -> str:
+    return "vault-001.json"
+
+def test_vault_store_write_read(store_fixture, filename_fixture):
     store = store_fixture
+    filename = filename_fixture
 
     payload = EncryptedPayload(
         nonce_b64="bm9uY2U=",
@@ -27,19 +32,20 @@ def test_vault_store_write_read(store_fixture):
         "kdf": {"name": "argon2id", "salt_b64": "c2FsdA==", "t": 3, "m": 65536, "p": 1},
     }
 
-    store.write(header, payload)
+    store.write(filename, header, payload)
 
-    loaded_header, loaded_payload = store.read()
+    loaded_header, loaded_payload = store.read(filename)
 
     assert loaded_header == header
     assert loaded_payload == payload
 
 
-def test_vault_store_file_not_found(store_fixture):
+def test_vault_store_file_not_found(store_fixture, filename_fixture):
     store = store_fixture
+    filename = filename_fixture
 
     try:
-        store.read()
+        store.read(filename)
         assert False, "Expected FileNotFoundError"
     except FileNotFoundError:
         assert True

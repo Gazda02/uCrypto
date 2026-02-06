@@ -4,6 +4,8 @@ from PySide6.QtWidgets import QFileDialog, QMainWindow
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 
 from vaultapp.generated import Ui_MainWindow
+from vaultapp.services.vault_service import VaultService
+from vaultapp.storage import VaultStoreJson
 from vaultapp.ui.file_new_dialog import FileNewDialog
 
 
@@ -13,7 +15,7 @@ class MainWindow(QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
 
-        self.path: Path | None = None
+        self.vault_service: VaultService | None = None
 
         self.model = QStandardItemModel(self)
         self.model.setHorizontalHeaderLabels(["Vault files"])
@@ -30,9 +32,10 @@ class MainWindow(QMainWindow):
         if not folder:
             return
 
-        self.path = Path(folder)
+        path = Path(folder)
+        self.vault_service = VaultService(VaultStoreJson(path))
         self.ui.add_file_button.setEnabled(True)
-        self._load_json_files(self.path)
+        self._load_json_files(path)
 
     def _load_json_files(self, folder: Path) -> None:
         self.model.removeRows(0, self.model.rowCount())
@@ -50,10 +53,10 @@ class MainWindow(QMainWindow):
             self.ui.statusbar.showMessage(f"No files found", 5000)
 
     def _open_new_file_dialog(self) -> None:
-        if self.path is None:
+        if self.vault_service is None:
             self.ui.statusbar.showMessage("Select a folder first", 5000)
             return
 
-        dialog = FileNewDialog(self.path, None)
+        dialog = FileNewDialog(self.vault_service, None)
         if dialog.exec_():
-            self._load_json_files(self.path)
+            self._load_json_files(self.vault_service.get_path())

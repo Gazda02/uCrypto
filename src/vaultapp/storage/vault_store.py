@@ -9,8 +9,9 @@ from typing import Protocol, Any
 from vaultapp.crypto import EncryptedPayload
 
 class IVaultStore(Protocol):
-    def read(self) -> tuple[dict[str, Any], EncryptedPayload]: ...
-    def write(self, header: dict[str, Any], payload: EncryptedPayload) -> None: ...
+    def read(self, filename: str) -> tuple[dict[str, Any], EncryptedPayload]: ...
+    def write(self, filename: str, header: dict[str, Any], payload: EncryptedPayload) -> None: ...
+    def get_path(self) -> Path: ...
 
 
 class VaultStoreJson(IVaultStore):
@@ -22,11 +23,13 @@ class VaultStoreJson(IVaultStore):
     def __init__(self, path: Path) -> None:
         self._path = path
 
-    def read(self) -> tuple[dict[str, Any], EncryptedPayload]:
-        if not self._path.exists():
-            raise FileNotFoundError(f"Vault file not found: {self._path}")
+    def read(self, filename: str) -> tuple[dict[str, Any], EncryptedPayload]:
+        path = self._path / filename
 
-        with self._path.open("r", encoding="utf-8") as f:
+        if not path.exists():
+            raise FileNotFoundError(f"Vault file not found: {path}")
+
+        with path.open("r", encoding="utf-8") as f:
             obj = json.load(f)
 
         header = obj["header"]
@@ -38,14 +41,16 @@ class VaultStoreJson(IVaultStore):
             tag_b64=payload["tag_b64"],
         )
 
-    def write(self, header: dict[str, Any], payload: EncryptedPayload) -> None:
+    def write(self, filename: str, header: dict[str, Any], payload: EncryptedPayload) -> None:
+        path = self._path / filename
+
         data = {
             "header": header,
             "payload": asdict(payload),
         }
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
-        tmp_path = self._path.with_suffix(self._path.suffix + ".tmp")
+        tmp_path = path.with_suffix(path.suffix + ".tmp")
         tmp_path.parent.mkdir(parents=True, exist_ok=True)
 
         with tmp_path.open("w", encoding="utf-8") as f:
@@ -53,4 +58,7 @@ class VaultStoreJson(IVaultStore):
             f.flush()
             os.fsync(f.fileno())
 
-        os.replace(tmp_path, self._path)
+        os.replace(tmp_path, path)
+
+    def get_path(self) -> Path:
+        return self._path
