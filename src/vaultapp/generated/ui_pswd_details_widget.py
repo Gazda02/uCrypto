@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'password_details_widget.ui'
+## Form generated from reading UI file 'pswd_details_widget.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.10.1
 ##
@@ -19,15 +19,15 @@ from PySide6.QtWidgets import (QApplication, QGridLayout, QHBoxLayout, QLabel,
     QPushButton, QSizePolicy, QSpacerItem, QVBoxLayout,
     QWidget)
 
-class Ui_pswd_manager_widget(object):
-    def setupUi(self, pswd_manager_widget):
-        if not pswd_manager_widget.objectName():
-            pswd_manager_widget.setObjectName(u"pswd_manager_widget")
-        pswd_manager_widget.resize(800, 600)
-        pswd_manager_widget.setMinimumSize(QSize(800, 600))
-        self.horizontalLayout = QHBoxLayout(pswd_manager_widget)
+class Ui_PswdDetailsWidget(object):
+    def setupUi(self, PswdDetailsWidget):
+        if not PswdDetailsWidget.objectName():
+            PswdDetailsWidget.setObjectName(u"PswdDetailsWidget")
+        PswdDetailsWidget.resize(800, 600)
+        PswdDetailsWidget.setMinimumSize(QSize(800, 600))
+        self.horizontalLayout = QHBoxLayout(PswdDetailsWidget)
         self.horizontalLayout.setObjectName(u"horizontalLayout")
-        self.pswd_details_widget = QWidget(pswd_manager_widget)
+        self.pswd_details_widget = QWidget(PswdDetailsWidget)
         self.pswd_details_widget.setObjectName(u"pswd_details_widget")
         sizePolicy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         sizePolicy.setHorizontalStretch(0)
@@ -214,33 +214,33 @@ class Ui_pswd_manager_widget(object):
         self.horizontalLayout.addWidget(self.pswd_details_widget)
 
 
-        self.retranslateUi(pswd_manager_widget)
+        self.retranslateUi(PswdDetailsWidget)
 
-        QMetaObject.connectSlotsByName(pswd_manager_widget)
+        QMetaObject.connectSlotsByName(PswdDetailsWidget)
     # setupUi
 
-    def retranslateUi(self, pswd_manager_widget):
-        pswd_manager_widget.setWindowTitle(QCoreApplication.translate("pswd_manager_widget", u"Form", None))
-        self.revision_label.setText(QCoreApplication.translate("pswd_manager_widget", u"Revisions:", None))
-        self.revision_value_label.setText(QCoreApplication.translate("pswd_manager_widget", u"n", None))
-        self.updated_at_value_label.setText(QCoreApplication.translate("pswd_manager_widget", u"dd/mm/rrrr", None))
-        self.updated_at_label.setText(QCoreApplication.translate("pswd_manager_widget", u"Last update:", None))
-        self.vault_uuid_label.setText(QCoreApplication.translate("pswd_manager_widget", u"uuid", None))
-        self.label.setText(QCoreApplication.translate("pswd_manager_widget", u"mm:ss", None))
-        self.title_label.setText(QCoreApplication.translate("pswd_manager_widget", u"Title", None))
-        self.title_value_label.setText(QCoreApplication.translate("pswd_manager_widget", u"TextLabel", None))
-        self.username_label.setText(QCoreApplication.translate("pswd_manager_widget", u"Username", None))
-        self.url_label.setText(QCoreApplication.translate("pswd_manager_widget", u"URL", None))
-        self.entry_id_label.setText(QCoreApplication.translate("pswd_manager_widget", u"ID", None))
-        self.pswd_label.setText(QCoreApplication.translate("pswd_manager_widget", u"Password", None))
-        self.pswd_copy_button.setText(QCoreApplication.translate("pswd_manager_widget", u"Copy", None))
-        self.username_value_label.setText(QCoreApplication.translate("pswd_manager_widget", u"TextLabel", None))
-        self.username_copy_utton.setText(QCoreApplication.translate("pswd_manager_widget", u"Copy", None))
-        self.entry_id_value_label.setText(QCoreApplication.translate("pswd_manager_widget", u"id", None))
-        self.url_value_label.setText(QCoreApplication.translate("pswd_manager_widget", u"https://github.com/copilot/c/726f6894-bd05-4a2c-ab30-2a3b397316e2", None))
-        self.pswd_value_label.setText(QCoreApplication.translate("pswd_manager_widget", u"TextLabel", None))
-        self.notes_label.setText(QCoreApplication.translate("pswd_manager_widget", u"Notes", None))
-        self.notes_value_label.setText(QCoreApplication.translate("pswd_manager_widget", u"tu jest jaki\u015b przyk\u0142adowy opis chuj wie czego elo", None))
-        self.edit_entry_button.setText(QCoreApplication.translate("pswd_manager_widget", u"Edit", None))
+    def retranslateUi(self, PswdDetailsWidget):
+        PswdDetailsWidget.setWindowTitle(QCoreApplication.translate("PswdDetailsWidget", u"Form", None))
+        self.revision_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"Revisions:", None))
+        self.revision_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"n", None))
+        self.updated_at_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"dd/mm/rrrr", None))
+        self.updated_at_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"Last update:", None))
+        self.vault_uuid_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"uuid", None))
+        self.label.setText(QCoreApplication.translate("PswdDetailsWidget", u"mm:ss", None))
+        self.title_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"Title", None))
+        self.title_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"TextLabel", None))
+        self.username_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"Username", None))
+        self.url_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"URL", None))
+        self.entry_id_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"ID", None))
+        self.pswd_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"Password", None))
+        self.pswd_copy_button.setText(QCoreApplication.translate("PswdDetailsWidget", u"Copy", None))
+        self.username_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"TextLabel", None))
+        self.username_copy_utton.setText(QCoreApplication.translate("PswdDetailsWidget", u"Copy", None))
+        self.entry_id_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"id", None))
+        self.url_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"https://github.com/copilot/c/726f6894-bd05-4a2c-ab30-2a3b397316e2", None))
+        self.pswd_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"TextLabel", None))
+        self.notes_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"Notes", None))
+        self.notes_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"tu jest jaki\u015b przyk\u0142adowy opis chuj wie czego elo", None))
+        self.edit_entry_button.setText(QCoreApplication.translate("PswdDetailsWidget", u"Edit", None))
     # retranslateUi
 

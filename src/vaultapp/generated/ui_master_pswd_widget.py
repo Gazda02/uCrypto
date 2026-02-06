@@ -19,19 +19,19 @@ from PySide6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QSizePolicy, QSpacerItem, QVBoxLayout,
     QWidget)
 
-class Ui_master_pswd_widget(object):
-    def setupUi(self, master_pswd_widget):
-        if not master_pswd_widget.objectName():
-            master_pswd_widget.setObjectName(u"master_pswd_widget")
-        master_pswd_widget.resize(400, 481)
-        self.verticalLayout = QVBoxLayout(master_pswd_widget)
+class Ui_MasterPswdWidget(object):
+    def setupUi(self, MasterPswdWidget):
+        if not MasterPswdWidget.objectName():
+            MasterPswdWidget.setObjectName(u"MasterPswdWidget")
+        MasterPswdWidget.resize(400, 481)
+        self.verticalLayout = QVBoxLayout(MasterPswdWidget)
         self.verticalLayout.setSpacing(12)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.verticalLayout.addItem(self.verticalSpacer)
 
-        self.login_label = QLabel(master_pswd_widget)
+        self.login_label = QLabel(MasterPswdWidget)
         self.login_label.setObjectName(u"login_label")
         self.login_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -39,7 +39,7 @@ class Ui_master_pswd_widget(object):
 
         self.edit_layout = QHBoxLayout()
         self.edit_layout.setObjectName(u"edit_layout")
-        self.password_edit = QLineEdit(master_pswd_widget)
+        self.password_edit = QLineEdit(MasterPswdWidget)
         self.password_edit.setObjectName(u"password_edit")
         sizePolicy = QSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         sizePolicy.setHorizontalStretch(0)
@@ -56,7 +56,7 @@ class Ui_master_pswd_widget(object):
 
         self.button_layout = QHBoxLayout()
         self.button_layout.setObjectName(u"button_layout")
-        self.login_button = QPushButton(master_pswd_widget)
+        self.login_button = QPushButton(MasterPswdWidget)
         self.login_button.setObjectName(u"login_button")
         sizePolicy.setHeightForWidth(self.login_button.sizePolicy().hasHeightForWidth())
         self.login_button.setSizePolicy(sizePolicy)
@@ -71,14 +71,14 @@ class Ui_master_pswd_widget(object):
         self.verticalLayout.addItem(self.verticalSpacer_2)
 
 
-        self.retranslateUi(master_pswd_widget)
+        self.retranslateUi(MasterPswdWidget)
 
-        QMetaObject.connectSlotsByName(master_pswd_widget)
+        QMetaObject.connectSlotsByName(MasterPswdWidget)
     # setupUi
 
-    def retranslateUi(self, master_pswd_widget):
-        master_pswd_widget.setWindowTitle(QCoreApplication.translate("master_pswd_widget", u"Form", None))
-        self.login_label.setText(QCoreApplication.translate("master_pswd_widget", u"Type your master password", None))
-        self.login_button.setText(QCoreApplication.translate("master_pswd_widget", u"Login", None))
+    def retranslateUi(self, MasterPswdWidget):
+        MasterPswdWidget.setWindowTitle(QCoreApplication.translate("MasterPswdWidget", u"Form", None))
+        self.login_label.setText(QCoreApplication.translate("MasterPswdWidget", u"Type your master password", None))
+        self.login_button.setText(QCoreApplication.translate("MasterPswdWidget", u"Login", None))
     # retranslateUi
 
