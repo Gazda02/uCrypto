@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Optional
 
+from PySide6.QtCore import Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QWidget
 
@@ -10,6 +11,8 @@ from vaultapp.models import DataVault, Entry
 
 
 class PswdDetailsWidget(QWidget):
+    close_vault_request = Signal(DataVault)
+
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.ui = Ui_PswdDetailsWidget()
@@ -18,6 +21,7 @@ class PswdDetailsWidget(QWidget):
         self._vault: Optional[DataVault] = None
         self._current_entry: Optional[Entry] = None
 
+        self.ui.close_vault_button.clicked.connect(self._close_vault)
         self.ui.pswd_copy_button.clicked.connect(
             lambda: self._copy_to_clipboard(self.ui.pswd_value_label.text())
         )
@@ -57,6 +61,12 @@ class PswdDetailsWidget(QWidget):
         self.ui.pswd_value_label.setText("")
         self.ui.url_value_label.setText("")
         self.ui.notes_value_label.setText("")
+
+    def _close_vault(self) -> None:
+        self._clear_entry()
+        self.close_vault_request.emit(self._vault)
+        self._vault = None
+        self._entry = None
 
     @staticmethod
     def _copy_to_clipboard(text: str) -> None:
