@@ -163,3 +163,12 @@ class VaultService:
 
     def get_path(self) -> Path:
         return self._store.get_path()
+
+    def set_path(self, path: Path) -> None:
+        self._store.set_path(path)
+
+    def get_store(self) -> IVaultStore:
+        return self._store
+
+    def set_store(self, store: IVaultStore) -> None:
+        self._store = store

@@ -12,6 +12,7 @@ class IVaultStore(Protocol):
     def read(self, filename: str) -> tuple[dict[str, Any], EncryptedPayload]: ...
     def write(self, filename: str, header: dict[str, Any], payload: EncryptedPayload) -> None: ...
     def get_path(self) -> Path: ...
+    def set_path(self, path: Path) -> None: ...
 
 
 class VaultStoreJson(IVaultStore):
@@ -62,6 +63,9 @@ class VaultStoreJson(IVaultStore):
 
     def get_path(self) -> Path:
         return self._path
+
+    def set_path(self, path: Path) -> None:
+        self._path = path
 
     def _prepare_path(self, filename: str, extension: str = '.json') -> Path:
         new_path = self._path / filename
