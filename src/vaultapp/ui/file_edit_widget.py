@@ -37,13 +37,17 @@ class FileEditWidget(QWidget):
         notes = self.ui.textEdit.toPlainText().strip()
 
         entry = Entry(
-            id=str(uuid4()),
             title=title,
             url=url,
             username=username,
             password=password,
             notes=notes,
         )
+
+        for entry in self._entries:
+            if entry.title == title:
+                self._entries.remove(entry)
+
         self._entries.append(entry)
 
         item = QStandardItem(entry.title)
