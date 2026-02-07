@@ -10,7 +10,7 @@ from argon2.exceptions import HashingError
 from cryptography.exceptions import InvalidTag
 
 from vaultapp.crypto import AesGcmEncryptor
-from vaultapp.crypto.kdf import Argon2idKdf
+from vaultapp.crypto import Argon2idKdf
 from vaultapp.models import DataVault
 from vaultapp.storage import VaultSerializer, IVaultStore
 from vaultapp.errors import *
@@ -159,7 +159,7 @@ class VaultService:
         if data_vault.vault_uuid == header['vault_id']:
             return data_vault
         else:
-            raise VaultCorruptedError("Wrong vault UUID")
+            raise VaultCorruptedError("Wrong vault UUID, file was corrupted")
 
     def get_path(self) -> Path:
         return self._store.get_path()

@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import random
 from datetime import datetime
-from uuid import uuid4
 
 from PySide6.QtWidgets import QDialog, QMessageBox
 

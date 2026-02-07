@@ -64,6 +64,9 @@
     <layout class="QHBoxLayout" name="button_layout">
      <item>
       <widget class="QPushButton" name="login_button">
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
        <property name="sizePolicy">
         <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
          <horstretch>0</horstretch>

@@ -6,7 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Protocol, Any
 
-from vaultapp.crypto import EncryptedPayload
+from vaultapp.models import EncryptedPayload
 
 class IVaultStore(Protocol):
     def read(self, filename: str) -> tuple[dict[str, Any], EncryptedPayload]: ...

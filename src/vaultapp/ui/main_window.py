@@ -1,12 +1,16 @@
 from pathlib import Path
 
-from PySide6.QtWidgets import QFileDialog, QMainWindow
+from PySide6.QtCore import QModelIndex, QItemSelectionModel
+from PySide6.QtWidgets import QFileDialog, QMainWindow, QAbstractItemView, QWidget
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 
 from vaultapp.generated import Ui_MainWindow
-from vaultapp.services.vault_service import VaultService
+from vaultapp.models import DataVault
+from vaultapp.services import VaultService
 from vaultapp.storage import VaultStoreJson
 from vaultapp.ui.file_new_dialog import FileNewDialog
+from vaultapp.ui.master_pswd_widget import MasterPswdWidget
+from vaultapp.ui.pswd_details_widget import PswdDetailsWidget
 
 
 class MainWindow(QMainWindow):
@@ -15,14 +19,28 @@ class MainWindow(QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
 
+        self._open_vaults: dict[str, DataVault] = {}
+
+        self.pswd_details_widget = PswdDetailsWidget()
+        self.master_pswd_widget = MasterPswdWidget()
         self.vault_service: VaultService | None = None
+
+        self._set_spliter_widget(self.master_pswd_widget)
 
         self.model = QStandardItemModel(self)
         self.model.setHorizontalHeaderLabels(["Vault files"])
         self.ui.file_tree_view.setModel(self.model)
+        self.ui.file_tree_view.setSelectionBehavior(
+            QAbstractItemView.SelectionBehavior.SelectRows
+        )
 
         self.ui.select_folder_button.clicked.connect(self._select_folder)
         self.ui.add_file_button.clicked.connect(self._open_new_file_dialog)
+        self.ui.file_tree_view.selectionModel().currentChanged.connect(
+            self._on_file_selection_changed
+        )
+
+        self.master_pswd_widget.login_requested.connect(self._on_login_requested)
 
     def _select_folder(self) -> None:
         folder = QFileDialog.getExistingDirectory(
@@ -48,15 +66,79 @@ class MainWindow(QMainWindow):
             count += 1
 
         if count:
-            self.ui.statusbar.showMessage(f"Successfully loaded {count} file(s)", 5000)
+            self._update_statusbar(f"Successfully loaded {count} file(s)")
         else:
-            self.ui.statusbar.showMessage(f"No files found", 5000)
+            self._update_statusbar(f"No files found")
 
     def _open_new_file_dialog(self) -> None:
         if self.vault_service is None:
-            self.ui.statusbar.showMessage("Select a folder first", 5000)
+            self._update_statusbar("Select a folder first")
             return
 
         dialog = FileNewDialog(self.vault_service, None)
-        if dialog.exec_():
-            self._load_json_files(self.vault_service.get_path())
+        dialog.exec()
+        self._load_json_files(self.vault_service.get_path())
+
+    def _on_login_requested(self, filename: str, password: str) -> None:
+        try:
+            vault = self.vault_service.load_vault(filename, password=password)
+            self._open_vaults[filename] = vault
+        except Exception as exc:
+            self._update_statusbar(f"File can't be loaded: {exc}")
+            return
+
+        for row in range(self.model.rowCount()):
+            item = self.model.item(row)
+            if item.text() == filename:
+                item.removeRows(0, item.rowCount())
+                for entry in vault.entries:
+                    child = QStandardItem(entry.title)
+                    child.setEditable(False)
+                    item.appendRow(child)
+
+                if item.rowCount() > 0:
+                    parent_index = item.index()
+                    self.ui.file_tree_view.expand(parent_index)
+
+                    first_child_index = item.child(0).index()
+                    self.ui.file_tree_view.selectionModel().setCurrentIndex(
+                        first_child_index,
+                        QItemSelectionModel.SelectionFlag.ClearAndSelect,
+                    )
+                break
+
+    def _on_file_selection_changed(self, current: QModelIndex, _: QModelIndex) -> None:
+        if not current.isValid():
+            return
+
+        if not current.parent().isValid():
+            self._on_file_selected(current)
+            return
+
+        self._on_entry_selected(current)
+
+    def _on_file_selected(self, current: QModelIndex) -> None:
+        filename = current.data()
+
+        if filename not in self._open_vaults:
+            self.master_pswd_widget.set_filename(filename)
+            self._set_spliter_widget(self.master_pswd_widget)
+
+    def _on_entry_selected(self, current: QModelIndex) -> None:
+        entry_title = current.data()
+        parent_index = current.parent()
+        filename = parent_index.data() if parent_index.isValid() else None
+
+        if filename is not None:
+            vault = self._open_vaults.get(filename)
+            if vault is not None:
+                self.pswd_details_widget.set_vault(vault)
+                self.pswd_details_widget.set_entry(entry_title)
+
+        self._set_spliter_widget(self.pswd_details_widget)
+
+    def _update_statusbar(self, message: str) -> None:
+        self.ui.statusbar.showMessage(message, 5000)
+
+    def _set_spliter_widget(self, widget: QWidget) -> None:
+        self.ui.splitter.replaceWidget(1, widget)
