@@ -8,7 +8,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import QWidget
 
-from vaultapp.generated.ui_file_edit_widget import Ui_FileEditWidget
+from vaultapp.generated import Ui_FileEditWidget
 from vaultapp.models.entry import Entry
 
 

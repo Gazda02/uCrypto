@@ -6,7 +6,7 @@ from uuid import uuid4
 
 from PySide6.QtWidgets import QDialog, QMessageBox
 
-from vaultapp.generated.ui_file_new_dialog import Ui_FileNewDialog
+from vaultapp.generated import Ui_FileNewDialog
 from vaultapp.models import DataVault
 from vaultapp.services.vault_service import VaultService
 from vaultapp.ui.file_edit_widget import FileEditWidget

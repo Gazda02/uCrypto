@@ -58,6 +58,7 @@ class Ui_MasterPswdWidget(object):
         self.button_layout.setObjectName(u"button_layout")
         self.login_button = QPushButton(MasterPswdWidget)
         self.login_button.setObjectName(u"login_button")
+        self.login_button.setEnabled(False)
         sizePolicy.setHeightForWidth(self.login_button.sizePolicy().hasHeightForWidth())
         self.login_button.setSizePolicy(sizePolicy)
 
