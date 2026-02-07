@@ -176,10 +176,10 @@
             </sizepolicy>
            </property>
            <property name="text">
-            <string>https://github.com/copilot/c/726f6894-bd05-4a2c-ab30-2a3b397316e2</string>
+            <string/>
            </property>
            <property name="textFormat">
-            <enum>Qt::TextFormat::RichText</enum>
+            <enum>Qt::TextFormat::PlainText</enum>
            </property>
            <property name="scaledContents">
             <bool>false</bool>
@@ -188,10 +188,10 @@
             <bool>false</bool>
            </property>
            <property name="openExternalLinks">
-            <bool>true</bool>
+            <bool>false</bool>
            </property>
            <property name="textInteractionFlags">
-            <set>Qt::TextInteractionFlag::LinksAccessibleByKeyboard|Qt::TextInteractionFlag::LinksAccessibleByMouse|Qt::TextInteractionFlag::TextBrowserInteraction|Qt::TextInteractionFlag::TextSelectableByKeyboard|Qt::TextInteractionFlag::TextSelectableByMouse</set>
+            <set>Qt::TextInteractionFlag::NoTextInteraction</set>
            </property>
           </widget>
          </item>
@@ -338,7 +338,7 @@
          <item row="0" column="1">
           <widget class="QLabel" name="notes_value_label">
            <property name="text">
-            <string>tu jest jakiś przykładowy opis chuj wie czego elo</string>
+            <string/>
            </property>
            <property name="textFormat">
             <enum>Qt::TextFormat::MarkdownText</enum>

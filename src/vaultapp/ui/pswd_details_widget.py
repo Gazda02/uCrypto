@@ -12,6 +12,7 @@ from vaultapp.models import DataVault, Entry
 
 class PswdDetailsWidget(QWidget):
     close_vault_request = Signal(DataVault)
+    edit_vault_request = Signal(DataVault)
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -22,6 +23,7 @@ class PswdDetailsWidget(QWidget):
         self._current_entry: Optional[Entry] = None
 
         self.ui.close_vault_button.clicked.connect(self._close_vault)
+        self.ui.edit_entry_button.clicked.connect(self.edit_vault_request.emit)
         self.ui.go_to_url_button.clicked.connect(self._open_url)
         self.ui.pswd_copy_button.clicked.connect(
             lambda: self._copy_to_clipboard(self.ui.pswd_value_edit.text())
