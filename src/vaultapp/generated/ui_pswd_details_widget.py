@@ -115,11 +115,11 @@ class Ui_PswdDetailsWidget(object):
         sizePolicy2.setVerticalStretch(0)
         sizePolicy2.setHeightForWidth(self.url_value_label.sizePolicy().hasHeightForWidth())
         self.url_value_label.setSizePolicy(sizePolicy2)
-        self.url_value_label.setTextFormat(Qt.TextFormat.RichText)
+        self.url_value_label.setTextFormat(Qt.TextFormat.PlainText)
         self.url_value_label.setScaledContents(False)
         self.url_value_label.setWordWrap(False)
-        self.url_value_label.setOpenExternalLinks(True)
-        self.url_value_label.setTextInteractionFlags(Qt.TextInteractionFlag.LinksAccessibleByKeyboard|Qt.TextInteractionFlag.LinksAccessibleByMouse|Qt.TextInteractionFlag.TextBrowserInteraction|Qt.TextInteractionFlag.TextSelectableByKeyboard|Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.url_value_label.setOpenExternalLinks(False)
+        self.url_value_label.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
 
         self.gridLayout_3.addWidget(self.url_value_label, 4, 2, 1, 1)
 
@@ -276,7 +276,7 @@ class Ui_PswdDetailsWidget(object):
         self.vault_uuid_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"uuid", None))
         self.label.setText(QCoreApplication.translate("PswdDetailsWidget", u"mm:ss", None))
         self.url_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"URL", None))
-        self.url_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"https://github.com/copilot/c/726f6894-bd05-4a2c-ab30-2a3b397316e2", None))
+        self.url_value_label.setText("")
         self.pswd_copy_button.setText(QCoreApplication.translate("PswdDetailsWidget", u"Copy", None))
         self.entry_id_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"ID", None))
         self.title_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"Title", None))
@@ -289,7 +289,7 @@ class Ui_PswdDetailsWidget(object):
         self.title_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"TextLabel", None))
         self.entry_id_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"id", None))
         self.notes_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"Notes", None))
-        self.notes_value_label.setText(QCoreApplication.translate("PswdDetailsWidget", u"tu jest jaki\u015b przyk\u0142adowy opis chuj wie czego elo", None))
+        self.notes_value_label.setText("")
         self.edit_entry_button.setText(QCoreApplication.translate("PswdDetailsWidget", u"Edit", None))
         self.close_vault_button.setText(QCoreApplication.translate("PswdDetailsWidget", u"Close vault", None))
     # retranslateUi
