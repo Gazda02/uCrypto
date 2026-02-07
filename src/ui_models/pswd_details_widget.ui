@@ -251,7 +251,7 @@
          <item row="4" column="4">
           <widget class="QPushButton" name="url_copy_button">
            <property name="text">
-            <string>PushButton</string>
+            <string>Copy</string>
            </property>
           </widget>
          </item>
@@ -278,7 +278,7 @@
          <item row="4" column="3">
           <widget class="QPushButton" name="go_to_url_button">
            <property name="text">
-            <string>PushButton</string>
+            <string>Go to</string>
            </property>
           </widget>
          </item>
