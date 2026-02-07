@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from PySide6.QtCore import Signal
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtCore import Signal, QUrl
+from PySide6.QtGui import QGuiApplication, QDesktopServices
 from PySide6.QtWidgets import QWidget
 
 from vaultapp.generated import Ui_PswdDetailsWidget
@@ -22,11 +22,15 @@ class PswdDetailsWidget(QWidget):
         self._current_entry: Optional[Entry] = None
 
         self.ui.close_vault_button.clicked.connect(self._close_vault)
+        self.ui.go_to_url_button.clicked.connect(self._open_url)
         self.ui.pswd_copy_button.clicked.connect(
-            lambda: self._copy_to_clipboard(self.ui.pswd_value_label.text())
+            lambda: self._copy_to_clipboard(self.ui.pswd_value_edit.text())
         )
         self.ui.username_copy_utton.clicked.connect(
             lambda: self._copy_to_clipboard(self.ui.username_value_label.text())
+        )
+        self.ui.url_copy_button.clicked.connect(
+            lambda: self._copy_to_clipboard(self.ui.url_value_label.text())
         )
 
     def set_vault(self, vault: DataVault) -> None:
@@ -49,7 +53,7 @@ class PswdDetailsWidget(QWidget):
         self.ui.entry_id_value_label.setText(entry.id)
         self.ui.title_value_label.setText(entry.title)
         self.ui.username_value_label.setText(entry.username)
-        self.ui.pswd_value_label.setText(entry.password)
+        self.ui.pswd_value_edit.setText(entry.password)
         self.ui.url_value_label.setText(entry.url)
         self.ui.notes_value_label.setText(entry.notes)
 
@@ -58,7 +62,7 @@ class PswdDetailsWidget(QWidget):
         self.ui.entry_id_value_label.setText("")
         self.ui.title_value_label.setText("")
         self.ui.username_value_label.setText("")
-        self.ui.pswd_value_label.setText("")
+        self.ui.pswd_value_edit.setText("")
         self.ui.url_value_label.setText("")
         self.ui.notes_value_label.setText("")
 
@@ -67,6 +71,9 @@ class PswdDetailsWidget(QWidget):
         self.close_vault_request.emit(self._vault)
         self._vault = None
         self._entry = None
+
+    def _open_url(self) -> None:
+        QDesktopServices.openUrl(QUrl(self.ui.url_value_label.text()))
 
     @staticmethod
     def _copy_to_clipboard(text: str) -> None:

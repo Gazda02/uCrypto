@@ -77,12 +77,6 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_2.addWidget(self.add_file_button)
 
-        self.add_entry_button = QPushButton(self.file_tree_widget)
-        self.add_entry_button.setObjectName(u"add_entry_button")
-        self.add_entry_button.setEnabled(False)
-
-        self.horizontalLayout_2.addWidget(self.add_entry_button)
-
 
         self.verticalLayout_2.addLayout(self.horizontalLayout_2)
 
@@ -135,7 +129,6 @@ class Ui_MainWindow(object):
         self.actionDark.setText(QCoreApplication.translate("MainWindow", u"Dark", None))
         self.select_folder_button.setText(QCoreApplication.translate("MainWindow", u"Select folder", None))
         self.add_file_button.setText(QCoreApplication.translate("MainWindow", u"Add new file", None))
-        self.add_entry_button.setText(QCoreApplication.translate("MainWindow", u"Add new entry", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.password_manager), QCoreApplication.translate("MainWindow", u"Password manager", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), QCoreApplication.translate("MainWindow", u"Tab 2", None))
         self.menuSettings.setTitle(QCoreApplication.translate("MainWindow", u"Settings", None))
