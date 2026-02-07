@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from PySide6.QtCore import QModelIndex, QItemSelectionModel
+from PySide6.QtCore import QModelIndex, QItemSelectionModel, QSettings, QPoint, QSize
 from PySide6.QtWidgets import QFileDialog, QMainWindow, QAbstractItemView, QWidget
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 
@@ -41,19 +41,33 @@ class MainWindow(QMainWindow):
         )
 
         self.master_pswd_widget.login_requested.connect(self._on_login_requested)
+        self.pswd_details_widget.close_vault_request.connect(self._close_vault)
+
+        self._settings = QSettings("VaultApp", "VaultApp")
+        self._restore_window_settings()
+
+    def closeEvent(self, event) -> None:
+        self._save_window_settings()
+        self._open_vaults.clear()
+        super().closeEvent(event)
 
     def _select_folder(self) -> None:
         folder = QFileDialog.getExistingDirectory(
             self,
             "Select vault folder",
         )
-        if not folder:
-            return
 
-        path = Path(folder)
-        self.vault_service = VaultService(VaultStoreJson(path))
+        if folder:
+            self._load_path(Path(folder))
+
+    def _load_path(self, path: Path) -> None:
         self.ui.add_file_button.setEnabled(True)
         self._load_json_files(path)
+
+        if self.vault_service is None:
+            self.vault_service = VaultService(VaultStoreJson(path))
+        else:
+            self.vault_service.set_path(path)
 
     def _load_json_files(self, folder: Path) -> None:
         self.model.removeRows(0, self.model.rowCount())
@@ -136,6 +150,47 @@ class MainWindow(QMainWindow):
                 self.pswd_details_widget.set_entry(entry_title)
 
         self._set_spliter_widget(self.pswd_details_widget)
+
+    def _close_vault(self, vault: DataVault) -> None:
+        filename_to_close = None
+        for filename, open_vault in self._open_vaults.items():
+            if open_vault.vault_uuid == vault.vault_uuid:
+                filename_to_close = filename
+                break
+
+        if filename_to_close is None:
+            return
+
+        self._open_vaults.pop(filename_to_close, None)
+
+        for row in range(self.model.rowCount()):
+            item = self.model.item(row)
+            if item.text() == filename_to_close:
+                item.removeRows(0, item.rowCount())
+                break
+
+        self._set_spliter_widget(self.master_pswd_widget)
+
+    def _restore_window_settings(self) -> None:
+        pos = self._settings.value("window/pos")
+        size = self._settings.value("window/size")
+        splitter_state = self._settings.value("window/splitter")
+        last_path = self._settings.value("vault/last_path")
+
+        if isinstance(pos, QPoint):
+            self.move(pos)
+        if isinstance(size, QSize):
+            self.resize(size)
+        if splitter_state:
+            self.ui.splitter.restoreState(splitter_state)
+        if last_path:
+            self._load_path(last_path)
+
+    def _save_window_settings(self) -> None:
+        self._settings.setValue("window/pos", self.pos())
+        self._settings.setValue("window/size", self.size())
+        self._settings.setValue("window/splitter", self.ui.splitter.saveState())
+        self._settings.setValue("vault/last_path", self.vault_service.get_path())
 
     def _update_statusbar(self, message: str) -> None:
         self.ui.statusbar.showMessage(message, 5000)
