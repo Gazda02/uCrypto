@@ -241,6 +241,9 @@ class Ui_PswdDetailsWidget(object):
 
         self.horizontalLayout.addWidget(self.pswd_details_widget)
 
+        QWidget.setTabOrder(self.username_copy_utton, self.pswd_copy_button)
+        QWidget.setTabOrder(self.pswd_copy_button, self.edit_entry_button)
+        QWidget.setTabOrder(self.edit_entry_button, self.close_vault_button)
 
         self.retranslateUi(PswdDetailsWidget)
 

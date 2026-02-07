@@ -15,11 +15,11 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QButtonGroup, QDialog, QGridLayout,
-    QGroupBox, QHBoxLayout, QLabel, QLineEdit,
-    QProgressBar, QPushButton, QRadioButton, QSizePolicy,
-    QSlider, QSpacerItem, QStackedWidget, QVBoxLayout,
-    QWidget)
+from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QDialog,
+    QGridLayout, QGroupBox, QHBoxLayout, QLabel,
+    QLineEdit, QProgressBar, QPushButton, QRadioButton,
+    QSizePolicy, QSlider, QSpacerItem, QStackedWidget,
+    QVBoxLayout, QWidget)
 
 class Ui_FileNewDialog(object):
     def setupUi(self, FileNewDialog):
@@ -77,6 +77,7 @@ class Ui_FileNewDialog(object):
 
         self.master_pswd_edit = QLineEdit(self.master_pswd_page)
         self.master_pswd_edit.setObjectName(u"master_pswd_edit")
+        self.master_pswd_edit.setEchoMode(QLineEdit.EchoMode.Password)
 
         self.gridLayout_2.addWidget(self.master_pswd_edit, 3, 1, 1, 1)
 
@@ -98,6 +99,11 @@ class Ui_FileNewDialog(object):
         self.horizontalSpacer_6 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.gridLayout_2.addItem(self.horizontalSpacer_6, 0, 2, 1, 1)
+
+        self.show_pswd_check_box = QCheckBox(self.master_pswd_page)
+        self.show_pswd_check_box.setObjectName(u"show_pswd_check_box")
+
+        self.gridLayout_2.addWidget(self.show_pswd_check_box, 3, 2, 1, 1)
 
 
         self.verticalLayout_6.addLayout(self.gridLayout_2)
@@ -380,10 +386,28 @@ class Ui_FileNewDialog(object):
 
         self.gridLayout_3.addWidget(self.stackedWidget, 0, 0, 1, 1)
 
+        QWidget.setTabOrder(self.file_name_edit, self.master_pswd_edit)
+        QWidget.setTabOrder(self.master_pswd_edit, self.show_pswd_check_box)
+        QWidget.setTabOrder(self.show_pswd_check_box, self.low_radio_button)
+        QWidget.setTabOrder(self.low_radio_button, self.medium_radio_button)
+        QWidget.setTabOrder(self.medium_radio_button, self.high_radio_button)
+        QWidget.setTabOrder(self.high_radio_button, self.ultra_radio_button)
+        QWidget.setTabOrder(self.ultra_radio_button, self.custom_radio_button)
+        QWidget.setTabOrder(self.custom_radio_button, self.time_cost_edit)
+        QWidget.setTabOrder(self.time_cost_edit, self.memory_cost_edit)
+        QWidget.setTabOrder(self.memory_cost_edit, self.parallelism_edit)
+        QWidget.setTabOrder(self.parallelism_edit, self.by_system_radio_button)
+        QWidget.setTabOrder(self.by_system_radio_button, self.by_mouse_radio_button)
+        QWidget.setTabOrder(self.by_mouse_radio_button, self.encrypt_button)
+        QWidget.setTabOrder(self.encrypt_button, self.next_button)
+        QWidget.setTabOrder(self.next_button, self.prev_button)
+        QWidget.setTabOrder(self.prev_button, self.time_cost_slider)
+        QWidget.setTabOrder(self.time_cost_slider, self.parallelism_slider)
+        QWidget.setTabOrder(self.parallelism_slider, self.memory_cost_slider)
 
         self.retranslateUi(FileNewDialog)
 
-        self.stackedWidget.setCurrentIndex(6)
+        self.stackedWidget.setCurrentIndex(0)
 
 
         QMetaObject.connectSlotsByName(FileNewDialog)
@@ -396,6 +420,7 @@ class Ui_FileNewDialog(object):
         self.header_master_lable.setText(QCoreApplication.translate("FileNewDialog", u"Type master password for this file", None))
         self.master_pswd_lable.setText(QCoreApplication.translate("FileNewDialog", u"Master password", None))
         self.file_name_label.setText(QCoreApplication.translate("FileNewDialog", u"File name", None))
+        self.show_pswd_check_box.setText(QCoreApplication.translate("FileNewDialog", u"show", None))
         self.error_lable.setText(QCoreApplication.translate("FileNewDialog", u"Woops... something went wrong", None))
         self.select_parameters_box.setTitle(QCoreApplication.translate("FileNewDialog", u"Select key parameters", None))
 #if QT_CONFIG(tooltip)

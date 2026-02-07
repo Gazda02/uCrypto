@@ -6,7 +6,7 @@ from uuid import uuid4
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QStandardItem, QStandardItemModel
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QWidget, QLineEdit
 
 from vaultapp.generated import Ui_FileEditWidget
 from vaultapp.models.entry import Entry
@@ -24,6 +24,7 @@ class FileEditWidget(QWidget):
 
         self.ui.add_entry_button.clicked.connect(self._on_add_entry)
         self.ui.delete_entry_button.clicked.connect(self._on_delete_entry)
+        self.ui.show_pswd_check_box.checkStateChanged.connect(self._show_password)
         self.ui.entry_list.selectionModel().selectionChanged.connect(
             self._on_selection_changed
         )
@@ -92,6 +93,11 @@ class FileEditWidget(QWidget):
         self.ui.username_edit.clear()
         self.ui.pswd_edit.clear()
         self.ui.textEdit.clear()
+
+    def _show_password(self) -> None:
+        self.ui.pswd_edit.setEchoMode(
+            QLineEdit.EchoMode.Normal if self.ui.show_pswd_check_box.isChecked() else QLineEdit.EchoMode.Password
+        )
 
     def _find_entry(self, entry_id: str) -> Entry | None:
         for entry in self._entries:

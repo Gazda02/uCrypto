@@ -3,7 +3,7 @@ from __future__ import annotations
 import random
 from datetime import datetime
 
-from PySide6.QtWidgets import QDialog, QMessageBox
+from PySide6.QtWidgets import QDialog, QMessageBox, QLineEdit
 
 from vaultapp.generated import Ui_FileNewDialog
 from vaultapp.models import DataVault
@@ -47,6 +47,8 @@ class FileNewDialog(QDialog):
 
         self.ui.file_name_edit.textChanged.connect(self._update_buttons)
         self.ui.master_pswd_edit.textChanged.connect(self._update_buttons)
+
+        self.ui.show_pswd_check_box.stateChanged.connect(self._show_password)
 
         self.ui.time_cost_slider.valueChanged.connect(
             lambda v: self.ui.time_cost_edit.setText(str(v))
@@ -128,6 +130,11 @@ class FileNewDialog(QDialog):
             self.ui.stackedWidget.setCurrentIndex(current + 1)
 
         self._update_buttons()
+
+    def _show_password(self) -> None:
+        self.ui.master_pswd_edit.setEchoMode(
+            QLineEdit.EchoMode.Normal if self.ui.show_pswd_check_box.isChecked() else QLineEdit.EchoMode.Password
+        )
 
     def _enter_mouse_entropy_page(self) -> None:
         self._entropy_done = False

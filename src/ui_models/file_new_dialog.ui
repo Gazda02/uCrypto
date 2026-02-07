@@ -57,7 +57,7 @@
    <item row="0" column="0">
     <widget class="QStackedWidget" name="stackedWidget">
      <property name="currentIndex">
-      <number>6</number>
+      <number>0</number>
      </property>
      <widget class="QWidget" name="master_pswd_page">
       <layout class="QVBoxLayout" name="verticalLayout_6">
@@ -106,7 +106,11 @@
           </spacer>
          </item>
          <item row="3" column="1">
-          <widget class="QLineEdit" name="master_pswd_edit"/>
+          <widget class="QLineEdit" name="master_pswd_edit">
+           <property name="echoMode">
+            <enum>QLineEdit::EchoMode::Password</enum>
+           </property>
+          </widget>
          </item>
          <item row="2" column="1">
           <widget class="QLabel" name="master_pswd_lable">
@@ -137,6 +141,13 @@
             </size>
            </property>
           </spacer>
+         </item>
+         <item row="3" column="2">
+          <widget class="QCheckBox" name="show_pswd_check_box">
+           <property name="text">
+            <string>show</string>
+           </property>
+          </widget>
          </item>
         </layout>
        </item>
@@ -695,10 +706,31 @@
    </item>
   </layout>
  </widget>
+ <tabstops>
+  <tabstop>file_name_edit</tabstop>
+  <tabstop>master_pswd_edit</tabstop>
+  <tabstop>show_pswd_check_box</tabstop>
+  <tabstop>low_radio_button</tabstop>
+  <tabstop>medium_radio_button</tabstop>
+  <tabstop>high_radio_button</tabstop>
+  <tabstop>ultra_radio_button</tabstop>
+  <tabstop>custom_radio_button</tabstop>
+  <tabstop>time_cost_edit</tabstop>
+  <tabstop>memory_cost_edit</tabstop>
+  <tabstop>parallelism_edit</tabstop>
+  <tabstop>by_system_radio_button</tabstop>
+  <tabstop>by_mouse_radio_button</tabstop>
+  <tabstop>encrypt_button</tabstop>
+  <tabstop>next_button</tabstop>
+  <tabstop>prev_button</tabstop>
+  <tabstop>time_cost_slider</tabstop>
+  <tabstop>parallelism_slider</tabstop>
+  <tabstop>memory_cost_slider</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
  <buttongroups>
-  <buttongroup name="salt_button_group"/>
   <buttongroup name="parameters_button_group"/>
+  <buttongroup name="salt_button_group"/>
  </buttongroups>
 </ui>

@@ -121,6 +121,8 @@ class MainWindow(QMainWindow):
                     )
                 break
 
+        self._update_statusbar(f"Successfully logged in to {filename} vault")
+
     def _on_file_selection_changed(self, current: QModelIndex, _: QModelIndex) -> None:
         if not current.isValid():
             return
@@ -170,6 +172,7 @@ class MainWindow(QMainWindow):
                 break
 
         self._set_spliter_widget(self.master_pswd_widget)
+        self._update_statusbar(f'Vault "{filename_to_close}" was closed')
 
     def _restore_window_settings(self) -> None:
         pos = self._settings.value("window/pos")

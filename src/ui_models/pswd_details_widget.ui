@@ -409,6 +409,12 @@
    </item>
   </layout>
  </widget>
+ <tabstops>
+  <tabstop>username_copy_utton</tabstop>
+  <tabstop>pswd_copy_button</tabstop>
+  <tabstop>edit_entry_button</tabstop>
+  <tabstop>close_vault_button</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>
