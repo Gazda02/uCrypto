@@ -52,6 +52,7 @@ class VaultService:
         kdf["salt"] = b64encode(kdf["salt"]).decode("utf-8")
 
         header = self._build_header(vault.vault_uuid, kdf)
+        vault = self._increment_revision(vault)
 
         try:
             plaintext = VaultSerializer.serialize(vault)
@@ -116,6 +117,39 @@ class VaultService:
         self._encrypt_and_store(filename, vault=vault, password=password, params=params)
 
     def load_vault(self, filename: str, *, password: str) -> DataVault:
+        header, plaintext = self._decrypt_vault(filename, password=password)
+
+        try:
+            data_vault = VaultSerializer.deserialize(plaintext)
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            raise SerializationError('Serialization failed') from exc
+
+        if data_vault.vault_uuid == header['vault_id']:
+            return data_vault
+        else:
+            raise VaultCorruptedError("Wrong vault UUID, file was corrupted")
+
+    def update_vault(self, filename: str, *, vault: DataVault, old_password: str, new_password: str | None = None) -> None:
+        if new_password is None:
+            new_password = old_password
+
+        header, _ = self._decrypt_vault(filename, password=old_password)
+        time_cost = header["kdf"]["time_cost"]
+        memory_cost = header["kdf"]["memory_cost"]
+        parallelism = header["kdf"]["parallelism"]
+        salt = header["kdf"]["salt"]
+
+        self.save_vault_with_params(
+            filename,
+            vault=vault,
+            password=new_password,
+            time_cost=time_cost,
+            memory_cost=memory_cost,
+            parallelism=parallelism,
+            salt=salt,
+        )
+
+    def _decrypt_vault(self, filename: str, *, password: str) -> tuple[dict[str, Any], bytes]:
         try:
             header, payload = self._store.read(filename)
         except FileNotFoundError as exc:
@@ -151,15 +185,16 @@ class VaultService:
         except (ValueError, TypeError) as exc:
             raise DecryptionError("Decryption failed") from exc
 
-        try:
-            data_vault = VaultSerializer.deserialize(plaintext)
-        except (TypeError, ValueError, json.JSONDecodeError) as exc:
-            raise SerializationError('Serialization failed') from exc
+        return header, plaintext
 
-        if data_vault.vault_uuid == header['vault_id']:
-            return data_vault
-        else:
-            raise VaultCorruptedError("Wrong vault UUID, file was corrupted")
+    @staticmethod
+    def _increment_revision(vault: DataVault) -> DataVault:
+        return DataVault(
+            revision=vault.revision + 1,
+            updated_at=vault.updated_at,
+            entries=vault.entries,
+            vault_uuid=vault.vault_uuid,
+        )
 
     def get_path(self) -> Path:
         return self._store.get_path()
