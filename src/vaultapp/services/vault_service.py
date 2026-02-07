@@ -42,7 +42,7 @@ class VaultService:
             vault: DataVault,
             password: str,
             params: Argon2idKdf.Params,
-            vault_id: str) -> None:
+    ) -> None:
         try:
             key = Argon2idKdf.derive_key(password, params)
         except HashingError as exc:
@@ -51,7 +51,7 @@ class VaultService:
         kdf = params.to_header()
         kdf["salt"] = b64encode(kdf["salt"]).decode("utf-8")
 
-        header = self._build_header(vault_id, kdf)
+        header = self._build_header(vault.vault_uuid, kdf)
 
         try:
             plaintext = VaultSerializer.serialize(vault)
@@ -83,7 +83,6 @@ class VaultService:
             vault: DataVault,
             password: str,
             profile: str,
-            vault_id: str,
             salt: bytes | None = None,
     ) -> None:
         try:
@@ -91,7 +90,7 @@ class VaultService:
         except ValueError as exc:
             raise KdfError(f"Unknown KDF profile: {profile}") from exc
 
-        self._encrypt_and_store(filename, vault=vault, password=password, params=params, vault_id=vault_id)
+        self._encrypt_and_store(filename, vault=vault, password=password, params=params)
 
     def save_vault_with_params(
             self,
@@ -102,7 +101,6 @@ class VaultService:
             time_cost: int,
             memory_cost: int,
             parallelism: int,
-            vault_id: str,
             salt: bytes | None = None,
     ) -> None:
         try:
@@ -115,7 +113,7 @@ class VaultService:
         except ValueError as exc:
             raise KdfError(f"Parameters are to low") from exc
 
-        self._encrypt_and_store(filename, vault=vault, password=password, params=params, vault_id=vault_id)
+        self._encrypt_and_store(filename, vault=vault, password=password, params=params)
 
     def load_vault(self, filename: str, *, password: str) -> DataVault:
         try:
@@ -154,9 +152,14 @@ class VaultService:
             raise DecryptionError("Decryption failed") from exc
 
         try:
-            return VaultSerializer.deserialize(plaintext)
+            data_vault = VaultSerializer.deserialize(plaintext)
         except (TypeError, ValueError, json.JSONDecodeError) as exc:
             raise SerializationError('Serialization failed') from exc
+
+        if data_vault.vault_uuid == header['vault_id']:
+            return data_vault
+        else:
+            raise VaultCorruptedError("Wrong vault UUID")
 
     def get_path(self) -> Path:
         return self._store.get_path()
