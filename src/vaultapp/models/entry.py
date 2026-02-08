@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from uuid import uuid4
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True, slots=True)
@@ -11,4 +11,4 @@ class Entry:
     password: str
     url: str
     notes: str
-    id: str = str(uuid4())
+    id: str = field(default_factory=lambda: str(uuid4()))

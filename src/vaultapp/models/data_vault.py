@@ -12,4 +12,4 @@ class DataVault:
     revision: int
     updated_at: str
     entries: List[Entry] = field(default_factory=list)
-    vault_uuid: str = str(uuid4())
+    vault_uuid: str = field(default_factory=lambda: str(uuid4()))
