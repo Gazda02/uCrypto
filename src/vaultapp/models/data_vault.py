@@ -12,4 +12,8 @@ class DataVault:
     revision: int
     updated_at: str
     entries: List[Entry] = field(default_factory=list)
-    vault_uuid: str = field(default_factory=lambda: str(uuid4()))
+    vault_uuid: str | None = None
+
+    def __post_init__(self) -> None:
+        if not self.vault_uuid:
+            object.__setattr__(self, "vault_uuid", str(uuid4()))

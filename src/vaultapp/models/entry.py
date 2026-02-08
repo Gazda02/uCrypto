@@ -11,4 +11,8 @@ class Entry:
     password: str
     url: str
     notes: str
-    id: str = field(default_factory=lambda: str(uuid4()))
+    id: str | None = None
+
+    def __post_init__(self) -> None:
+        if not self.id:
+            object.__setattr__(self, "id", str(uuid4()))
