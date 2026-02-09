@@ -29,7 +29,7 @@ class FileNewDialog(QDialog):
         self.ui.stackedWidget.setCurrentIndex(0)
 
         # podmiana page 1 na FileEditWidget
-        self._file_edit_widget = FileEditWidget(self)
+        self._file_edit_widget = FileEditWidget(parent=self)
         self._replace_page(1, self._file_edit_widget)
 
         self.ui.time_cost_edit.setText(str(self.ui.time_cost_slider.value()))
@@ -153,8 +153,6 @@ class FileNewDialog(QDialog):
         entries = self._file_edit_widget.get_entry_list()
 
         vault = DataVault(
-            revision=1,
-            updated_at=str(datetime.now()),
             entries=entries,
         )
 

@@ -4,6 +4,7 @@ from .ui_file_edit_widget import Ui_FileEditWidget
 from .ui_file_edit_dialog import Ui_FileEditDialog
 from .ui_pswd_details_widget import Ui_PswdDetailsWidget
 from .ui_file_new_dialog import Ui_FileNewDialog
+from .ui_pswd_change_widget import Ui_PswdChangeWidget
 
 __all__ = [
     "Ui_MainWindow",
@@ -12,4 +13,5 @@ __all__ = [
     "Ui_FileEditDialog",
     "Ui_PswdDetailsWidget",
     "Ui_FileNewDialog",
+    "Ui_PswdChangeWidget",
 ]

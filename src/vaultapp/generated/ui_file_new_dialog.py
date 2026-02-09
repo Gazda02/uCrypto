@@ -417,7 +417,7 @@ class Ui_FileNewDialog(object):
         FileNewDialog.setWindowTitle(QCoreApplication.translate("FileNewDialog", u"Dialog", None))
         self.prev_button.setText(QCoreApplication.translate("FileNewDialog", u"Previous", None))
         self.next_button.setText(QCoreApplication.translate("FileNewDialog", u"Next", None))
-        self.header_master_lable.setText(QCoreApplication.translate("FileNewDialog", u"Type master password for this file", None))
+        self.header_master_lable.setText(QCoreApplication.translate("FileNewDialog", u"Type master password", None))
         self.master_pswd_lable.setText(QCoreApplication.translate("FileNewDialog", u"Master password", None))
         self.file_name_label.setText(QCoreApplication.translate("FileNewDialog", u"File name", None))
         self.show_pswd_check_box.setText(QCoreApplication.translate("FileNewDialog", u"show", None))

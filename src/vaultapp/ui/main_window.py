@@ -1,13 +1,15 @@
+from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import QModelIndex, QItemSelectionModel, QSettings, QPoint, QSize
-from PySide6.QtWidgets import QFileDialog, QMainWindow, QAbstractItemView, QWidget
+from PySide6.QtWidgets import QFileDialog, QMainWindow, QAbstractItemView, QWidget, QDialog
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 
 from vaultapp.generated import Ui_MainWindow
 from vaultapp.models import DataVault
 from vaultapp.services import VaultService
 from vaultapp.storage import VaultStoreJson
+from vaultapp.ui.file_edit_dialog import FileEditDialog
 from vaultapp.ui.file_new_dialog import FileNewDialog
 from vaultapp.ui.master_pswd_widget import MasterPswdWidget
 from vaultapp.ui.pswd_details_widget import PswdDetailsWidget
@@ -42,6 +44,7 @@ class MainWindow(QMainWindow):
 
         self.master_pswd_widget.login_requested.connect(self._on_login_requested)
         self.pswd_details_widget.close_vault_request.connect(self._close_vault)
+        self.pswd_details_widget.edit_vault_request.connect(self._edit_vault)
 
         self._settings = QSettings("VaultApp", "VaultApp")
         self._restore_window_settings()
@@ -153,12 +156,8 @@ class MainWindow(QMainWindow):
 
         self._set_spliter_widget(self.pswd_details_widget)
 
-    def _close_vault(self, vault: DataVault) -> None:
-        filename_to_close = None
-        for filename, open_vault in self._open_vaults.items():
-            if open_vault.vault_uuid == vault.vault_uuid:
-                filename_to_close = filename
-                break
+    def _close_vault(self, data_vault: DataVault) -> None:
+        filename_to_close = self._get_filename_from_data_vault(data_vault)
 
         if filename_to_close is None:
             return
@@ -173,6 +172,32 @@ class MainWindow(QMainWindow):
 
         self._set_spliter_widget(self.master_pswd_widget)
         self._update_statusbar(f'Vault "{filename_to_close}" was closed')
+
+    def _edit_vault(self, data_vault: DataVault) -> None:
+        filename_to_change = self._get_filename_from_data_vault(data_vault)
+
+        file_edit_dialog = FileEditDialog(data_vault)
+        if file_edit_dialog.exec() == file_edit_dialog.SAVE:
+            old_pswd, new_pswd, entries = file_edit_dialog.get_data()
+
+            new_vault = DataVault(
+                vault_uuid=data_vault.vault_uuid,
+                revision=data_vault.revision,
+                entries=entries,
+            )
+
+            try:
+                self.vault_service.update_vault(
+                    filename_to_change,
+                    vault=new_vault,
+                    old_password=old_pswd,
+                    new_password=new_pswd
+                )
+                self._load_json_files(self.vault_service.get_path())
+                self._update_statusbar(f'Vault "{filename_to_change}" was updated')
+            except Exception as exc:
+                self._update_statusbar(f"Failed to edit vault: {exc}")
+
 
     def _restore_window_settings(self) -> None:
         pos = self._settings.value("window/pos")
@@ -194,6 +219,15 @@ class MainWindow(QMainWindow):
         self._settings.setValue("window/size", self.size())
         self._settings.setValue("window/splitter", self.ui.splitter.saveState())
         self._settings.setValue("vault/last_path", self.vault_service.get_path())
+
+    def _get_filename_from_data_vault(self, data_vault: DataVault) -> str | None:
+        data_vault_filename = None
+        for filename, open_vault in self._open_vaults.items():
+            if open_vault.vault_uuid == data_vault.vault_uuid:
+                data_vault_filename = filename
+                break
+
+        return data_vault_filename
 
     def _update_statusbar(self, message: str) -> None:
         self.ui.statusbar.showMessage(message, 5000)

@@ -70,7 +70,7 @@
           </font>
          </property>
          <property name="text">
-          <string>Type master password for this file</string>
+          <string>Type master password</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -730,7 +730,7 @@
  <resources/>
  <connections/>
  <buttongroups>
-  <buttongroup name="parameters_button_group"/>
   <buttongroup name="salt_button_group"/>
+  <buttongroup name="parameters_button_group"/>
  </buttongroups>
 </ui>

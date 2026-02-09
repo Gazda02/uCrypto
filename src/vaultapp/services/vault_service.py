@@ -52,7 +52,6 @@ class VaultService:
         kdf["salt"] = b64encode(kdf["salt"]).decode("utf-8")
 
         header = self._build_header(vault.vault_uuid, kdf)
-        vault = self._increment_revision(vault)
 
         try:
             plaintext = VaultSerializer.serialize(vault)
@@ -125,27 +124,25 @@ class VaultService:
             raise SerializationError('Serialization failed') from exc
 
         if data_vault.vault_uuid == header['vault_id']:
-            return data_vault
+            return self._increment_revision(data_vault)
         else:
             raise VaultCorruptedError("Wrong vault UUID, file was corrupted")
 
     def update_vault(self, filename: str, *, vault: DataVault, old_password: str, new_password: str | None = None) -> None:
-        if new_password is None:
+        if not new_password:
             new_password = old_password
 
         header, _ = self._decrypt_vault(filename, password=old_password)
-        time_cost = header["kdf"]["time_cost"]
-        memory_cost = header["kdf"]["memory_cost"]
-        parallelism = header["kdf"]["parallelism"]
-        salt = header["kdf"]["salt"]
+        kdf = header["kdf"]
+        salt = b64decode(kdf["salt"].encode("utf-8"))
 
         self.save_vault_with_params(
             filename,
             vault=vault,
             password=new_password,
-            time_cost=time_cost,
-            memory_cost=memory_cost,
-            parallelism=parallelism,
+            time_cost=kdf["t"],
+            memory_cost=kdf["m"],
+            parallelism=kdf["p"],
             salt=salt,
         )
 
