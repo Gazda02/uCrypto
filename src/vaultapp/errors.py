@@ -18,6 +18,14 @@ class VaultKdfError(VaultError):
     """Raised when KDF computation fails."""
 
 
+class InvalidVaultFormatError(VaultError):
+    """Raised when vault file is in wrong format."""
+
+
+class InvalidVaultVersionError(VaultError):
+    """Raised when vault file has wrong version."""
+
+
 class CryptoError(Exception):
     """Base error for low-level cryptography failures."""
 
@@ -45,10 +53,5 @@ class StorageError(Exception):
 class NotFoundError(StorageError):
     """Raised when vault file is missing."""
 
-
-class InvalidVaultFormatError(VaultError):
-    """Raised when vault file is in wrong format."""
-
-
-class InvalidVaultVersionError(VaultError):
-    """Raised when vault file has wrong version."""
+class NoPathError(StorageError):
+    """Raised when no path is set."""

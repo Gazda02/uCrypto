@@ -6,6 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Protocol, Any
 
+from vaultapp.errors import NoPathError
 from vaultapp.models import EncryptedPayload
 
 class IVaultStore(Protocol):
@@ -21,7 +22,7 @@ class VaultStoreJson(IVaultStore):
     Nie zna AAD, nie szyfruje, nie serializuje modeli.
     """
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path | None) -> None:
         self._path = path
 
     def read(self, filename: str) -> tuple[dict[str, Any], EncryptedPayload]:
@@ -61,12 +62,14 @@ class VaultStoreJson(IVaultStore):
 
         os.replace(tmp_path, path)
 
-    def get_path(self) -> Path:
+    def get_path(self) -> Path | None:
         return self._path
 
-    def set_path(self, path: Path) -> None:
+    def set_path(self, path: Path | None) -> None:
         self._path = path
 
     def _prepare_path(self, filename: str, extension: str = '.json') -> Path:
+        if not self._path:
+            raise NoPathError(f"No path set")
         new_path = self._path / filename
         return new_path.with_suffix(extension)

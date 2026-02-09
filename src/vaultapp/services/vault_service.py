@@ -193,10 +193,10 @@ class VaultService:
             vault_uuid=vault.vault_uuid,
         )
 
-    def get_path(self) -> Path:
+    def get_path(self) -> Path | None:
         return self._store.get_path()
 
-    def set_path(self, path: Path) -> None:
+    def set_path(self, path: Path | None) -> None:
         self._store.set_path(path)
 
     def get_store(self) -> IVaultStore:
