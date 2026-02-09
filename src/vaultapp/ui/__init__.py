@@ -5,7 +5,7 @@ from .master_pswd_widget import MasterPswdWidget
 from .pswd_change_widget import PswdChangeWidget
 from .file_edit_dialog import FileEditDialog
 
-_all__ = [
+__all__ = [
     "MainWindow",
     "FileNewDialog",
     "FileEditWidget",

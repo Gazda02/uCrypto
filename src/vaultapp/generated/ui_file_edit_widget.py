@@ -23,7 +23,7 @@ class Ui_FileEditWidget(object):
     def setupUi(self, FileEditWidget):
         if not FileEditWidget.objectName():
             FileEditWidget.setObjectName(u"FileEditWidget")
-        FileEditWidget.resize(529, 481)
+        FileEditWidget.resize(651, 513)
         self.gridLayout = QGridLayout(FileEditWidget)
         self.gridLayout.setObjectName(u"gridLayout")
         self.textEdit = QTextEdit(FileEditWidget)
@@ -31,7 +31,7 @@ class Ui_FileEditWidget(object):
 
         self.gridLayout.addWidget(self.textEdit, 11, 3, 1, 2)
 
-        self.verticalSpacer_3 = QSpacerItem(0, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.MinimumExpanding)
+        self.verticalSpacer_3 = QSpacerItem(0, 20, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.MinimumExpanding)
 
         self.gridLayout.addItem(self.verticalSpacer_3, 5, 3, 1, 1)
 

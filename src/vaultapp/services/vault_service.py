@@ -128,7 +128,7 @@ class VaultService:
         else:
             raise VaultCorruptedError("Wrong vault UUID, file was corrupted")
 
-    def update_vault(self, filename: str, *, vault: DataVault, old_password: str, new_password: str | None = None) -> None:
+    def update_vault(self, filename: str, *, vault: DataVault, old_password: str, new_password: str | None = None) -> DataVault:
         if not new_password:
             new_password = old_password
 
@@ -145,6 +145,8 @@ class VaultService:
             parallelism=kdf["p"],
             salt=salt,
         )
+
+        return self.load_vault(filename, password=new_password)
 
     def _decrypt_vault(self, filename: str, *, password: str) -> tuple[dict[str, Any], bytes]:
         try:
