@@ -23,10 +23,10 @@ class PswdManagerWidget(QWidget):
         self.ui = Ui_PswdManagerWidget()
         self.ui.setupUi(self)
 
-        self._name = 'Password manager'
+        self._name = 'PasswordManager'
         self._filename_to_open: str | None = None
         self._open_vaults: dict[str, DataVault] = {}
-        self.vault_service = VaultService(VaultStoreJson(None))
+        self._vault_service = VaultService(VaultStoreJson(None))
 
         self.ui.stacked_widget.setCurrentWidget(self.ui.master_pswd_page)
         self.ui.login_button.setEnabled(False)
@@ -67,7 +67,7 @@ class PswdManagerWidget(QWidget):
         self.ui.add_file_button.setEnabled(True)
         self._load_json_files(path)
 
-        self.vault_service.set_path(path)
+        self._vault_service.set_path(path)
 
     def _load_json_files(self, folder: Path) -> None:
         self._model.removeRows(0, self._model.rowCount())
@@ -85,14 +85,14 @@ class PswdManagerWidget(QWidget):
             self._update_status(f"No files found")
 
     def _open_new_file_dialog(self) -> None:
-        if self.vault_service.get_path() is None:
+        if self._vault_service.get_path() is None:
             self._update_status("Select a folder first")
             return
 
-        dialog = FileNewDialog(self.vault_service, None)
+        dialog = FileNewDialog(self._vault_service, None)
         dialog.exec()
         # TODO: obsługa błędów, popup windows
-        self._load_json_files(self.vault_service.get_path())
+        self._load_json_files(self._vault_service.get_path())
 
     def _on_file_selection_changed(self, current: QModelIndex, _: QModelIndex) -> None:
         if not current.isValid():
@@ -120,7 +120,7 @@ class PswdManagerWidget(QWidget):
             self._update_status("Select a file first")
 
         try:
-            vault = self.vault_service.load_vault(self._filename_to_open, password=self.ui.password_edit.text().strip())
+            vault = self._vault_service.load_vault(self._filename_to_open, password=self.ui.password_edit.text().strip())
             self._open_vaults[self._filename_to_open] = vault
             self._set_entries_in_treeview()
         except Exception as exc:
@@ -230,7 +230,7 @@ class PswdManagerWidget(QWidget):
             )
 
             try:
-                self._open_vaults[filename_to_change] = self.vault_service.update_vault(
+                self._open_vaults[filename_to_change] = self._vault_service.update_vault(
                                                             filename_to_change,
                                                             vault=new_vault,
                                                             old_password=old_pswd,

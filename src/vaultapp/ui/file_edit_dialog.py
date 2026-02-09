@@ -5,7 +5,6 @@ from PySide6.QtWidgets import QDialog, QLineEdit
 from vaultapp.generated import Ui_FileEditDialog
 from vaultapp.models import DataVault, Entry
 from vaultapp.ui.file_edit_widget import FileEditWidget
-from vaultapp.ui.pswd_change_widget import PswdChangeWidget
 
 
 class FileEditDialog(QDialog):

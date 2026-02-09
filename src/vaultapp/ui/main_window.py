@@ -16,13 +16,12 @@ class MainWindow(QMainWindow):
 
         self.ui.tab_widget.insertTab(0, self._pswd_manager_widget, self._pswd_manager_widget.get_name())
 
-
-
-        self._settings = QSettings("VaultApp", "VaultApp")
+        self._settings = QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope, "VaultApp", "VaultApp")
         self._restore_window_settings()
 
     def closeEvent(self, event) -> None:
-        self._save_window_settings()
+        self._get_settings()
+        self._save_settings()
         super().closeEvent(event)
 
     def _restore_window_settings(self) -> None:
@@ -35,7 +34,7 @@ class MainWindow(QMainWindow):
             self.resize(size)
 
 
-    def _save_window_settings(self) -> None:
+    def _save_settings(self) -> None:
         self._settings.setValue("window/pos", self.pos())
         self._settings.setValue("window/size", self.size())
 
