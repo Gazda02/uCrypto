@@ -23,7 +23,7 @@ class PswdManagerWidget(QWidget):
         self.ui = Ui_PswdManagerWidget()
         self.ui.setupUi(self)
 
-        self._name = 'PasswordManager'
+        self._name = 'Password Manager'
         self._filename_to_open: str | None = None
         self._open_vaults: dict[str, DataVault] = {}
         self._vault_service = VaultService(VaultStoreJson(None))
