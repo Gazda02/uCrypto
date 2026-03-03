@@ -407,7 +407,7 @@ class Ui_FileNewDialog(object):
 
         self.retranslateUi(FileNewDialog)
 
-        self.stackedWidget.setCurrentIndex(0)
+        self.stackedWidget.setCurrentIndex(6)
 
 
         QMetaObject.connectSlotsByName(FileNewDialog)
@@ -416,7 +416,9 @@ class Ui_FileNewDialog(object):
     def retranslateUi(self, FileNewDialog):
         FileNewDialog.setWindowTitle(QCoreApplication.translate("FileNewDialog", u"Dialog", None))
         self.prev_button.setText(QCoreApplication.translate("FileNewDialog", u"Previous", None))
+        self.prev_button.setProperty(u"variant", QCoreApplication.translate("FileNewDialog", u"secondary", None))
         self.next_button.setText(QCoreApplication.translate("FileNewDialog", u"Next", None))
+        self.next_button.setProperty(u"variant", QCoreApplication.translate("FileNewDialog", u"primary", None))
         self.header_master_lable.setText(QCoreApplication.translate("FileNewDialog", u"Type master password", None))
         self.master_pswd_lable.setText(QCoreApplication.translate("FileNewDialog", u"Master password", None))
         self.file_name_label.setText(QCoreApplication.translate("FileNewDialog", u"File name", None))
@@ -459,6 +461,7 @@ class Ui_FileNewDialog(object):
         self.progress_bar.setFormat("")
         self.header_final_lable.setText(QCoreApplication.translate("FileNewDialog", u"Lock your data", None))
         self.encrypt_button.setText(QCoreApplication.translate("FileNewDialog", u"Encrypt", None))
+        self.encrypt_button.setProperty(u"variant", QCoreApplication.translate("FileNewDialog", u"primary", None))
         self.encrypt_progress_bar.setFormat("")
     # retranslateUi
 

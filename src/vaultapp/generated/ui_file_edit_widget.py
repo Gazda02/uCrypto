@@ -187,8 +187,11 @@ class Ui_FileEditWidget(object):
         self.url_label.setText(QCoreApplication.translate("FileEditWidget", u"URL", None))
         self.notes_label.setText(QCoreApplication.translate("FileEditWidget", u"Notes", None))
         self.clear_button.setText(QCoreApplication.translate("FileEditWidget", u"Clear", None))
+        self.clear_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"secondary", None))
         self.entry_label.setText(QCoreApplication.translate("FileEditWidget", u"Entrys", None))
         self.delete_button.setText(QCoreApplication.translate("FileEditWidget", u"Delete entry", None))
+        self.delete_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"danger", None))
         self.add_button.setText(QCoreApplication.translate("FileEditWidget", u"Add", None))
+        self.add_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"primary", None))
     # retranslateUi
 

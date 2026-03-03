@@ -149,6 +149,8 @@ class Ui_FileEditDialog(object):
         self.show_old_pswd_check_box.setText(QCoreApplication.translate("FileEditDialog", u"show", None))
         self.info_lable.setText(QCoreApplication.translate("FileEditDialog", u"If you don't want to change master password on this vault, leave \"New master password\" empty", None))
         self.save_button.setText(QCoreApplication.translate("FileEditDialog", u"Save", None))
+        self.save_button.setProperty(u"variant", QCoreApplication.translate("FileEditDialog", u"primary", None))
         self.cancel_button.setText(QCoreApplication.translate("FileEditDialog", u"Cancel", None))
+        self.cancel_button.setProperty(u"variant", QCoreApplication.translate("FileEditDialog", u"secondary", None))
     # retranslateUi
 
