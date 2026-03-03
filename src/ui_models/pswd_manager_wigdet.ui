@@ -53,6 +53,9 @@
            <property name="text">
             <string>Select folder</string>
            </property>
+           <property name="variant" stdset="0">
+            <string>secondary</string>
+           </property>
           </widget>
          </item>
          <item>
@@ -62,6 +65,9 @@
            </property>
            <property name="text">
             <string>Add new file</string>
+           </property>
+           <property name="variant" stdset="0">
+            <string>secondary</string>
            </property>
           </widget>
          </item>
@@ -183,6 +189,9 @@
               <property name="text">
                <string>Login</string>
               </property>
+              <property name="variant" stdset="0">
+               <string>primary</string>
+              </property>
              </widget>
             </item>
            </layout>
@@ -214,12 +223,18 @@
              <property name="text">
               <string>Revisions:</string>
              </property>
+             <property name="variant" stdset="0">
+              <string/>
+             </property>
             </widget>
            </item>
            <item row="2" column="1">
             <widget class="QLabel" name="revision_value_label">
              <property name="text">
               <string>n</string>
+             </property>
+             <property name="variant" stdset="0">
+              <string/>
              </property>
             </widget>
            </item>
@@ -244,12 +259,18 @@
              <property name="text">
               <string>dd/mm/rrrr</string>
              </property>
+             <property name="variant" stdset="0">
+              <string/>
+             </property>
             </widget>
            </item>
            <item row="2" column="2">
             <widget class="QLabel" name="updated_at_label">
              <property name="text">
               <string>Last update:</string>
+             </property>
+             <property name="variant" stdset="0">
+              <string/>
              </property>
             </widget>
            </item>
@@ -284,6 +305,9 @@
              <property name="text">
               <string>uuid</string>
              </property>
+             <property name="variant" stdset="0">
+              <string/>
+             </property>
             </widget>
            </item>
            <item row="1" column="4">
@@ -293,6 +317,9 @@
              </property>
              <property name="alignment">
               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+             </property>
+             <property name="variant" stdset="0">
+              <string/>
              </property>
             </widget>
            </item>
@@ -336,6 +363,9 @@
              <property name="text">
               <string>URL</string>
              </property>
+             <property name="variant" stdset="0">
+              <string/>
+             </property>
             </widget>
            </item>
            <item row="4" column="2">
@@ -363,6 +393,9 @@
              </property>
              <property name="textInteractionFlags">
               <set>Qt::TextInteractionFlag::NoTextInteraction</set>
+             </property>
+             <property name="variant" stdset="0">
+              <string>pill</string>
              </property>
             </widget>
            </item>
@@ -393,6 +426,9 @@
              <property name="text">
               <string>Copy</string>
              </property>
+             <property name="variant" stdset="0">
+              <string>primary</string>
+             </property>
             </widget>
            </item>
            <item row="0" column="0">
@@ -403,12 +439,18 @@
              <property name="alignment">
               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
+             <property name="variant" stdset="0">
+              <string/>
+             </property>
             </widget>
            </item>
            <item row="1" column="0">
             <widget class="QLabel" name="title_label">
              <property name="text">
               <string>Title</string>
+             </property>
+             <property name="variant" stdset="0">
+              <string/>
              </property>
             </widget>
            </item>
@@ -417,12 +459,18 @@
              <property name="text">
               <string>Password</string>
              </property>
+             <property name="variant" stdset="0">
+              <string/>
+             </property>
             </widget>
            </item>
            <item row="4" column="4">
             <widget class="QPushButton" name="url_copy_button">
              <property name="text">
               <string>Copy</string>
+             </property>
+             <property name="variant" stdset="0">
+              <string>primary</string>
              </property>
             </widget>
            </item>
@@ -437,6 +485,9 @@
              <property name="text">
               <string>Copy</string>
              </property>
+             <property name="variant" stdset="0">
+              <string>primary</string>
+             </property>
             </widget>
            </item>
            <item row="2" column="0">
@@ -444,12 +495,18 @@
              <property name="text">
               <string>Username</string>
              </property>
+             <property name="variant" stdset="0">
+              <string/>
+             </property>
             </widget>
            </item>
            <item row="4" column="3">
             <widget class="QPushButton" name="go_to_url_button">
              <property name="text">
               <string>Go to</string>
+             </property>
+             <property name="variant" stdset="0">
+              <string>primary</string>
              </property>
             </widget>
            </item>
@@ -474,6 +531,9 @@
              <property name="text">
               <string>TextLabel</string>
              </property>
+             <property name="variant" stdset="0">
+              <string>pill</string>
+             </property>
             </widget>
            </item>
            <item row="1" column="2" colspan="2">
@@ -481,12 +541,18 @@
              <property name="text">
               <string>TextLabel</string>
              </property>
+             <property name="variant" stdset="0">
+              <string>pill</string>
+             </property>
             </widget>
            </item>
            <item row="0" column="2" colspan="2">
             <widget class="QLabel" name="entry_id_value_label">
              <property name="text">
               <string>id</string>
+             </property>
+             <property name="variant" stdset="0">
+              <string>pill</string>
              </property>
             </widget>
            </item>
@@ -504,6 +570,9 @@
              <property name="alignment">
               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
+             <property name="variant" stdset="0">
+              <string/>
+             </property>
             </widget>
            </item>
            <item row="0" column="1">
@@ -519,6 +588,9 @@
              </property>
              <property name="wordWrap">
               <bool>true</bool>
+             </property>
+             <property name="variant" stdset="0">
+              <string>pill</string>
              </property>
             </widget>
            </item>
@@ -596,12 +668,18 @@
             <property name="text">
              <string>Edit</string>
             </property>
+            <property name="variant" stdset="0">
+             <string>secondary</string>
+            </property>
            </widget>
           </item>
           <item>
            <widget class="QPushButton" name="close_vault_button">
             <property name="text">
              <string>Close vault</string>
+            </property>
+            <property name="variant" stdset="0">
+             <string>primary</string>
             </property>
            </widget>
           </item>

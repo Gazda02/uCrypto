@@ -30,6 +30,9 @@
        <property name="text">
         <string>Previous</string>
        </property>
+       <property name="variant" stdset="0">
+        <string>secondary</string>
+       </property>
       </widget>
      </item>
      <item>
@@ -50,6 +53,9 @@
        <property name="text">
         <string>Next</string>
        </property>
+       <property name="variant" stdset="0">
+        <string>primary</string>
+       </property>
       </widget>
      </item>
     </layout>
@@ -57,7 +63,7 @@
    <item row="0" column="0">
     <widget class="QStackedWidget" name="stackedWidget">
      <property name="currentIndex">
-      <number>0</number>
+      <number>6</number>
      </property>
      <widget class="QWidget" name="master_pswd_page">
       <layout class="QVBoxLayout" name="verticalLayout_6">
@@ -669,6 +675,9 @@
            </property>
            <property name="text">
             <string>Encrypt</string>
+           </property>
+           <property name="variant" stdset="0">
+            <string>primary</string>
            </property>
           </widget>
          </item>
