@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QItemSelectionModel, QModelIndex, Signal, Qt, QUrl
+from PySide6.QtCore import QItemSelectionModel, QModelIndex, Signal, Qt, QUrl, QByteArray
 from PySide6.QtGui import QStandardItemModel, QStandardItem, QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import QWidget, QAbstractItemView, QFileDialog, QLineEdit
 
@@ -261,3 +261,17 @@ class PswdManagerWidget(QWidget):
 
     def get_name(self) -> str:
         return self._name
+
+    def get_path(self) -> Path:
+        return self._vault_service.get_path()
+
+    def get_spliter_ratio(self) -> QByteArray:
+        return self.ui.splitter.saveState()
+
+    def set_path(self, path: Path) -> None:
+        if path:
+            self._load_path(path)
+
+    def set_spliter_ratio(self, ratio: QByteArray) -> None:
+        if ratio:
+            self.ui.splitter.restoreState(ratio)
