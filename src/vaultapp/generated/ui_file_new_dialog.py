@@ -25,10 +25,11 @@ class Ui_FileNewDialog(object):
     def setupUi(self, FileNewDialog):
         if not FileNewDialog.objectName():
             FileNewDialog.setObjectName(u"FileNewDialog")
-        FileNewDialog.resize(600, 400)
+        FileNewDialog.resize(600, 383)
         FileNewDialog.setBaseSize(QSize(600, 400))
         self.gridLayout_3 = QGridLayout(FileNewDialog)
         self.gridLayout_3.setObjectName(u"gridLayout_3")
+        self.gridLayout_3.setContentsMargins(8, 8, 8, 8)
         self.button_layout = QHBoxLayout()
         self.button_layout.setObjectName(u"button_layout")
         self.prev_button = QPushButton(FileNewDialog)
@@ -55,6 +56,7 @@ class Ui_FileNewDialog(object):
         self.master_pswd_page.setObjectName(u"master_pswd_page")
         self.verticalLayout_6 = QVBoxLayout(self.master_pswd_page)
         self.verticalLayout_6.setObjectName(u"verticalLayout_6")
+        self.verticalLayout_6.setContentsMargins(8, 8, 8, 8)
         self.header_master_lable = QLabel(self.master_pswd_page)
         self.header_master_lable.setObjectName(u"header_master_lable")
         font = QFont()
@@ -127,6 +129,7 @@ class Ui_FileNewDialog(object):
         self.parameters_page.setObjectName(u"parameters_page")
         self.verticalLayout_8 = QVBoxLayout(self.parameters_page)
         self.verticalLayout_8.setObjectName(u"verticalLayout_8")
+        self.verticalLayout_8.setContentsMargins(8, 8, 8, 8)
         self.verticalSpacer_12 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.verticalLayout_8.addItem(self.verticalSpacer_12)
@@ -135,6 +138,7 @@ class Ui_FileNewDialog(object):
         self.select_parameters_box.setObjectName(u"select_parameters_box")
         self.verticalLayout_7 = QVBoxLayout(self.select_parameters_box)
         self.verticalLayout_7.setObjectName(u"verticalLayout_7")
+        self.verticalLayout_7.setContentsMargins(8, 8, 8, 8)
         self.low_radio_button = QRadioButton(self.select_parameters_box)
         self.parameters_button_group = QButtonGroup(FileNewDialog)
         self.parameters_button_group.setObjectName(u"parameters_button_group")
@@ -184,6 +188,7 @@ class Ui_FileNewDialog(object):
         self.custom_parameters_page.setObjectName(u"custom_parameters_page")
         self.gridLayout_4 = QGridLayout(self.custom_parameters_page)
         self.gridLayout_4.setObjectName(u"gridLayout_4")
+        self.gridLayout_4.setContentsMargins(8, 8, 8, 8)
         self.parallelism_slider = QSlider(self.custom_parameters_page)
         self.parallelism_slider.setObjectName(u"parallelism_slider")
         self.parallelism_slider.setMinimum(1)
@@ -199,13 +204,13 @@ class Ui_FileNewDialog(object):
 
         self.memory_cost_edit = QLineEdit(self.custom_parameters_page)
         self.memory_cost_edit.setObjectName(u"memory_cost_edit")
-        self.memory_cost_edit.setMaximumSize(QSize(35, 16777215))
+        self.memory_cost_edit.setMaximumSize(QSize(55, 16777215))
 
         self.gridLayout_4.addWidget(self.memory_cost_edit, 6, 2, 1, 1)
 
         self.parallelism_edit = QLineEdit(self.custom_parameters_page)
         self.parallelism_edit.setObjectName(u"parallelism_edit")
-        self.parallelism_edit.setMaximumSize(QSize(35, 16777215))
+        self.parallelism_edit.setMaximumSize(QSize(55, 16777215))
 
         self.gridLayout_4.addWidget(self.parallelism_edit, 9, 2, 1, 1)
 
@@ -224,7 +229,7 @@ class Ui_FileNewDialog(object):
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.time_cost_edit.sizePolicy().hasHeightForWidth())
         self.time_cost_edit.setSizePolicy(sizePolicy)
-        self.time_cost_edit.setMaximumSize(QSize(35, 16777215))
+        self.time_cost_edit.setMaximumSize(QSize(55, 16777215))
 
         self.gridLayout_4.addWidget(self.time_cost_edit, 3, 2, 1, 1)
 
@@ -240,13 +245,6 @@ class Ui_FileNewDialog(object):
         self.verticalSpacer_15 = QSpacerItem(20, 20, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.MinimumExpanding)
 
         self.gridLayout_4.addItem(self.verticalSpacer_15, 7, 1, 1, 1)
-
-        self.header_parameters_label = QLabel(self.custom_parameters_page)
-        self.header_parameters_label.setObjectName(u"header_parameters_label")
-        self.header_parameters_label.setFont(font)
-        self.header_parameters_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        self.gridLayout_4.addWidget(self.header_parameters_label, 0, 1, 1, 1)
 
         self.horizontalSpacer_7 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -280,11 +278,19 @@ class Ui_FileNewDialog(object):
 
         self.gridLayout_4.addItem(self.verticalSpacer_17, 1, 1, 1, 1)
 
+        self.header_parameters_label = QLabel(self.custom_parameters_page)
+        self.header_parameters_label.setObjectName(u"header_parameters_label")
+        self.header_parameters_label.setFont(font)
+        self.header_parameters_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.gridLayout_4.addWidget(self.header_parameters_label, 0, 1, 1, 2)
+
         self.stackedWidget.addWidget(self.custom_parameters_page)
         self.salt_generation_page = QWidget()
         self.salt_generation_page.setObjectName(u"salt_generation_page")
         self.verticalLayout_2 = QVBoxLayout(self.salt_generation_page)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
+        self.verticalLayout_2.setContentsMargins(8, 8, 8, 8)
         self.verticalSpacer_3 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.verticalLayout_2.addItem(self.verticalSpacer_3)
@@ -295,6 +301,7 @@ class Ui_FileNewDialog(object):
         self.select_salt_box.setCheckable(False)
         self.verticalLayout_4 = QVBoxLayout(self.select_salt_box)
         self.verticalLayout_4.setObjectName(u"verticalLayout_4")
+        self.verticalLayout_4.setContentsMargins(8, 8, 8, -1)
         self.by_system_radio_button = QRadioButton(self.select_salt_box)
         self.salt_button_group = QButtonGroup(FileNewDialog)
         self.salt_button_group.setObjectName(u"salt_button_group")
@@ -321,6 +328,7 @@ class Ui_FileNewDialog(object):
         self.mouse_generation_page.setObjectName(u"mouse_generation_page")
         self.verticalLayout_3 = QVBoxLayout(self.mouse_generation_page)
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
+        self.verticalLayout_3.setContentsMargins(8, 8, 8, 8)
         self.header_mouse_label = QLabel(self.mouse_generation_page)
         self.header_mouse_label.setObjectName(u"header_mouse_label")
         self.header_mouse_label.setFont(font)
@@ -344,6 +352,7 @@ class Ui_FileNewDialog(object):
         self.final_page.setObjectName(u"final_page")
         self.verticalLayout_5 = QVBoxLayout(self.final_page)
         self.verticalLayout_5.setObjectName(u"verticalLayout_5")
+        self.verticalLayout_5.setContentsMargins(8, 8, 8, 8)
         self.header_final_lable = QLabel(self.final_page)
         self.header_final_lable.setObjectName(u"header_final_lable")
         self.header_final_lable.setFont(font)
@@ -407,7 +416,7 @@ class Ui_FileNewDialog(object):
 
         self.retranslateUi(FileNewDialog)
 
-        self.stackedWidget.setCurrentIndex(6)
+        self.stackedWidget.setCurrentIndex(4)
 
 
         QMetaObject.connectSlotsByName(FileNewDialog)
@@ -450,10 +459,10 @@ class Ui_FileNewDialog(object):
         self.custom_radio_button.setText(QCoreApplication.translate("FileNewDialog", u"custom (advanced)", None))
         self.warning_lable.setText(QCoreApplication.translate("FileNewDialog", u"Higher means more protection but also more computation time", None))
         self.memory_cost_edit.setText("")
-        self.header_parameters_label.setText(QCoreApplication.translate("FileNewDialog", u"Select Argon parameters", None))
         self.parallelism_label.setText(QCoreApplication.translate("FileNewDialog", u"Parallelism", None))
         self.time_cost_label.setText(QCoreApplication.translate("FileNewDialog", u"Time cost", None))
         self.memory_cost_label.setText(QCoreApplication.translate("FileNewDialog", u"Memory cost [MB]", None))
+        self.header_parameters_label.setText(QCoreApplication.translate("FileNewDialog", u"Select Argon parameters", None))
         self.select_salt_box.setTitle(QCoreApplication.translate("FileNewDialog", u"Choose salt generation", None))
         self.by_system_radio_button.setText(QCoreApplication.translate("FileNewDialog", u"by system", None))
         self.by_mouse_radio_button.setText(QCoreApplication.translate("FileNewDialog", u"by mouse movement", None))
