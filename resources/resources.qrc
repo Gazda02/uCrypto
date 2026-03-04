@@ -4,5 +4,9 @@
     <file>themes/light.qss</file>
     <file>themes/dark.qss</file>
     <file>themes/high_contrast.qss</file>
+
+    <file>icons/arrow.png</file>
+    <file>icons/lock.png</file>
+    <file>icons/unlock.png</file>
   </qresource>
 </RCC>

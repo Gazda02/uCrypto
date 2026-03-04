@@ -6,14 +6,26 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>651</width>
-    <height>513</height>
+    <width>731</width>
+    <height>589</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Form</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
+   <property name="leftMargin">
+    <number>8</number>
+   </property>
+   <property name="topMargin">
+    <number>8</number>
+   </property>
+   <property name="rightMargin">
+    <number>8</number>
+   </property>
+   <property name="bottomMargin">
+    <number>8</number>
+   </property>
    <item row="11" column="3" colspan="2">
     <widget class="QTextEdit" name="textEdit"/>
    </item>
@@ -241,13 +253,6 @@
    </item>
    <item row="3" column="1" rowspan="11">
     <layout class="QVBoxLayout" name="entry_layout">
-     <item>
-      <widget class="QLabel" name="entry_label">
-       <property name="text">
-        <string>Entrys</string>
-       </property>
-      </widget>
-     </item>
      <item>
       <widget class="QListView" name="entry_list"/>
      </item>
