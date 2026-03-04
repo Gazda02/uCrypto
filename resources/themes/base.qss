@@ -198,7 +198,7 @@ QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus {
     border-width: 2px;
 }
 
-QLineEdit#pswd_value_edit {
+QLineEdit:read-only {
     padding: 6px 10px;
     border: none;
     border-radius: 10px;

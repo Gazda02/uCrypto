@@ -161,7 +161,7 @@ QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus {
   border-color: #22C55E;
 }
 
-QLineEdit#pswd_value_edit {
+QLineEdit:read-only {
   background: #1A1F21;
   color: #E6EAF0;
 }
