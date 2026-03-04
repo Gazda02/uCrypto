@@ -89,6 +89,11 @@ QPushButton[variant="primary"]:hover, QToolButton[variant="primary"]:hover {
   background: #2EEA73;
   border-color: #2EEA73;
 }
+QPushButton[variant="primary"]:disabled, QToolButton[variant="primary"]:disabled {
+  background: #1E5F36;
+  color: #0B120B;
+  border-color: #1E5F36;
+}
 
 /* secondary */
 QPushButton[variant="secondary"], QToolButton[variant="secondary"] {
@@ -98,6 +103,11 @@ QPushButton[variant="secondary"], QToolButton[variant="secondary"] {
 }
 QPushButton[variant="secondary"]:hover, QToolButton[variant="secondary"]:hover {
   background: #23292C;
+}
+QPushButton[variant="secondary"]:disabled, QToolButton[variant="secondary"]:disabled {
+  background: #111517;
+  color: #1A1F21;
+  border-color: #1A1F21;
 }
 
 /* danger (standard red) */
@@ -109,6 +119,11 @@ QPushButton[variant="danger"], QToolButton[variant="danger"] {
 QPushButton[variant="danger"]:hover, QToolButton[variant="danger"]:hover {
   background: #D0002A;
   border-color: #D0002A;
+}
+QPushButton[variant="danger"]:disabled, QToolButton[variant="danger"]:disabled {
+  background: #550B1B;  /* zgaszona czerwień */
+  color: #F2F2F2;
+  border-color: #550B1B;
 }
 
 /* check / radio */

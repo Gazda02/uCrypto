@@ -132,7 +132,7 @@ QPushButton, QToolButton {
 }
 
 QPushButton:disabled, QToolButton:disabled {
-    opacity: 0.6;
+    /* setted by themes */
 }
 
 /* Hover/pressed behavior: "zapadanie" (slight translate effect via padding change) */
