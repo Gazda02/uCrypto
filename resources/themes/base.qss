@@ -10,7 +10,7 @@ QMainWindow {
 }
 
 QMenuBar {
-    padding: 4px 8px;
+    padding: 4px 4px;
     border: none;
     border-bottom: 1px solid; /* color from theme via palette; theme sets it explicitly */
 }
@@ -105,7 +105,7 @@ QListView#entry_list {
     margin: 0px;
 }
 
-/* ---------- TreeView ---------- */
+/* ---------- TreeView ----------
 QTreeView::branch {
     background: none;
     border-image: none;
@@ -122,7 +122,7 @@ QTreeView::branch:adjoins-item:!has-children {
 
 QTreeView::branch:adjoins-item:has-children {
     image: url(":/icons/unlock.png");
-}
+}*/
 
 /* ---------- Buttons (variants via property) ---------- */
 QPushButton, QToolButton {

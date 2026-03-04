@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+from importlib.metadata import entry_points
 from pathlib import Path
 from typing import Optional
 
 from PySide6.QtCore import QItemSelectionModel, QModelIndex, Signal, Qt, QUrl, QByteArray
-from PySide6.QtGui import QStandardItemModel, QStandardItem, QDesktopServices, QGuiApplication
+from PySide6.QtGui import QStandardItemModel, QStandardItem, QDesktopServices, QGuiApplication, QIcon, QPixmap
 from PySide6.QtWidgets import QWidget, QAbstractItemView, QFileDialog, QLineEdit
 
 from vaultapp.generated import Ui_PswdManagerWidget
@@ -32,13 +33,16 @@ class PswdManagerWidget(QWidget):
         self.ui.login_button.setEnabled(False)
 
         self._model = QStandardItemModel(self)
-        self._model.setHorizontalHeaderLabels(["Vault files"])
         self.ui.file_tree_view.setModel(self._model)
+        self.ui.file_tree_view.setHeaderHidden(True)
+        self.ui.file_tree_view.setRootIsDecorated(False)
+        self.ui.file_tree_view.setIndentation(14)
         self.ui.file_tree_view.setSelectionBehavior(
             QAbstractItemView.SelectionBehavior.SelectRows
         )
 
         self._set_connections()
+        self._set_tree_view_icons()
 
     def _set_connections(self) -> None:
         self.ui.login_button.clicked.connect(self._on_login)
@@ -59,6 +63,20 @@ class PswdManagerWidget(QWidget):
             lambda: self._copy_to_clipboard(self.ui.url_value_label.text())
         )
 
+    def _set_tree_view_icons(self) -> None:
+        pix_lock = QPixmap(":/icons/lock.png")
+        pix_unlock = QPixmap(":/icons/unlock.png")
+        pix_entry = QPixmap(":/icons/entry.png")
+
+        self.lock_icon = QIcon()
+        self.unlock_icon = QIcon()
+        self.entry_icon = QIcon()
+
+        for mode in (QIcon.Mode.Normal, QIcon.Mode.Active, QIcon.Mode.Selected):
+            self.lock_icon.addPixmap(pix_lock, mode, QIcon.State.Off)
+            self.unlock_icon.addPixmap(pix_unlock, mode, QIcon.State.Off)
+            self.entry_icon.addPixmap(pix_entry, mode, QIcon.State.Off)
+
     def _on_select_folder(self) -> None:
         if folder := QFileDialog.getExistingDirectory(self,"Select vault folder"):
             self._load_path(Path(folder))
@@ -76,6 +94,7 @@ class PswdManagerWidget(QWidget):
         for path in sorted(folder.glob("*.json")):
             item = QStandardItem(path.name)
             item.setEditable(False)
+            item.setIcon(self.lock_icon)
             self._model.appendRow(item)
             count += 1
 
@@ -135,11 +154,13 @@ class PswdManagerWidget(QWidget):
         for row in range(self._model.rowCount()):
             item = self._model.item(row)
             if item.text() == self._filename_to_open:
+                item.setIcon(self.unlock_icon)
                 item.removeRows(0, item.rowCount())
                 for entry in self._open_vaults[self._filename_to_open].entries:
                     child = QStandardItem(entry.title)
                     child.setData(entry.id, Qt.ItemDataRole.UserRole)
                     child.setEditable(False)
+                    child.setIcon(self.entry_icon)
                     item.appendRow(child)
 
                 if item.rowCount() > 0:
@@ -206,6 +227,7 @@ class PswdManagerWidget(QWidget):
         for row in range(self._model.rowCount()):
             item = self._model.item(row)
             if item.text() == filename_to_close:
+                item.setIcon(self.lock_icon)
                 item.removeRows(0, item.rowCount())
                 break
 
