@@ -1,0 +1,182 @@
+/* High Contrast (WCAG-oriented) theme
+   Goal: maximize contrast + clear focus indicators.
+   Uses your primary accent: #22C55E
+*/
+* {
+    font-size: 15pt;
+}
+
+QMainWindow, QDialog {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+/* MainWindow + MenuBar + StatusBar same background, separators at junctions */
+QMenuBar {
+  background: #000000;
+  color: #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
+}
+
+QStatusBar {
+  background: #000000;
+  color: #FFFFFF;
+  border-top: 2px solid #FFFFFF;
+}
+
+/* MenuBar hover background helper (use white to be unmissable) */
+QMenuBar::item:selected {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* Popup menu: strong borders */
+QMenu {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-radius: 10px;
+}
+
+QMenu::item:selected {
+  background: #22C55E;
+  color: #000000;
+  border-radius: 8px;
+}
+
+/* Tabs */
+QTabWidget::pane {
+  border: none;
+  border-top: 2px solid #FFFFFF;
+  background: #000000;
+}
+
+QTabBar::tab {
+  color: #FFFFFF;
+  border-bottom: 3px solid transparent;
+}
+
+QTabBar::tab:hover {
+  border-bottom-color: #22C55E;
+}
+
+QTabBar::tab:selected {
+  color: #22C55E;
+  border-bottom-color: #22C55E;
+}
+
+/* Views */
+QTreeView, QListView, QTableView {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+}
+
+QTreeView::item:hover, QListView::item:hover, QTableView::item:hover {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+QTreeView::item:selected, QListView::item:selected, QTableView::item:selected {
+  background: transparent;
+  color: #22C55E;
+  border: 2px solid #22C55E;
+}
+
+/* Buttons */
+QPushButton, QToolButton {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+}
+
+QPushButton:hover, QToolButton:hover {
+  border-color: #22C55E;
+}
+
+QPushButton[variant="primary"], QToolButton[variant="primary"] {
+  background: #22C55E;
+  color: #000000;
+  border-color: #22C55E;
+}
+
+QPushButton[variant="secondary"], QToolButton[variant="secondary"] {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+QPushButton[variant="danger"], QToolButton[variant="danger"] {
+  background: #B00020;
+  color: #FFFFFF;
+  border-color: #FFFFFF; /* keep white outline for visibility */
+}
+
+/* Disabled (no opacity; explicit colors) */
+QPushButton:disabled, QToolButton:disabled {
+  background: #000000;
+  color: #A0A0A0;
+  border-color: #A0A0A0;
+}
+
+/* Check / Radio */
+QCheckBox, QRadioButton {
+  color: #FFFFFF;
+}
+
+QCheckBox::indicator, QRadioButton::indicator {
+  background: #000000;
+  border: 2px solid #FFFFFF;
+}
+
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+  background: #22C55E;
+  border-color: #22C55E;
+}
+
+/* Labels */
+QLabel {
+  color: #FFFFFF;
+}
+
+QLabel[variant="pill"] {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* Edits */
+QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+  background: #000000;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+}
+
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus {
+  border-color: #22C55E;
+  border-width: 3px; /* very visible focus */
+}
+
+QLineEdit:read-only {
+  background: #FFFFFF;
+  color: #000000;
+  border: none;
+}
+
+/* Slider */
+QSlider::groove:horizontal {
+  background: #FFFFFF;
+}
+
+QSlider::handle:horizontal {
+  background: #22C55E;
+}
+
+/* Splitter */
+QSplitter::handle {
+  background: #FFFFFF;
+}
+
+/* Optional: make focus visible on many widgets */
+*:focus {
+  outline: none; /* Qt doesn't support outline like CSS; keep for clarity */
+}

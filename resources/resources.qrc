@@ -1,0 +1,12 @@
+<RCC>
+  <qresource prefix="/">
+    <file>themes/base.qss</file>
+    <file>themes/light.qss</file>
+    <file>themes/dark.qss</file>
+    <file>themes/high_contrast.qss</file>
+
+    <file>icons/entry.png</file>
+    <file>icons/lock.png</file>
+    <file>icons/unlock.png</file>
+  </qresource>
+</RCC>

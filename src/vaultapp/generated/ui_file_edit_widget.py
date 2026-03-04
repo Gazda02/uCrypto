@@ -23,9 +23,10 @@ class Ui_FileEditWidget(object):
     def setupUi(self, FileEditWidget):
         if not FileEditWidget.objectName():
             FileEditWidget.setObjectName(u"FileEditWidget")
-        FileEditWidget.resize(651, 513)
+        FileEditWidget.resize(731, 589)
         self.gridLayout = QGridLayout(FileEditWidget)
         self.gridLayout.setObjectName(u"gridLayout")
+        self.gridLayout.setContentsMargins(8, 8, 8, 8)
         self.textEdit = QTextEdit(FileEditWidget)
         self.textEdit.setObjectName(u"textEdit")
 
@@ -141,11 +142,6 @@ class Ui_FileEditWidget(object):
 
         self.entry_layout = QVBoxLayout()
         self.entry_layout.setObjectName(u"entry_layout")
-        self.entry_label = QLabel(FileEditWidget)
-        self.entry_label.setObjectName(u"entry_label")
-
-        self.entry_layout.addWidget(self.entry_label)
-
         self.entry_list = QListView(FileEditWidget)
         self.entry_list.setObjectName(u"entry_list")
 
@@ -187,8 +183,10 @@ class Ui_FileEditWidget(object):
         self.url_label.setText(QCoreApplication.translate("FileEditWidget", u"URL", None))
         self.notes_label.setText(QCoreApplication.translate("FileEditWidget", u"Notes", None))
         self.clear_button.setText(QCoreApplication.translate("FileEditWidget", u"Clear", None))
-        self.entry_label.setText(QCoreApplication.translate("FileEditWidget", u"Entrys", None))
+        self.clear_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"secondary", None))
         self.delete_button.setText(QCoreApplication.translate("FileEditWidget", u"Delete entry", None))
+        self.delete_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"danger", None))
         self.add_button.setText(QCoreApplication.translate("FileEditWidget", u"Add", None))
+        self.add_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"primary", None))
     # retranslateUi
 

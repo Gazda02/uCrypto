@@ -26,7 +26,9 @@ class Ui_PswdManagerWidget(object):
             PswdManagerWidget.setObjectName(u"PswdManagerWidget")
         PswdManagerWidget.resize(1151, 772)
         self.horizontalLayout = QHBoxLayout(PswdManagerWidget)
+        self.horizontalLayout.setSpacing(0)
         self.horizontalLayout.setObjectName(u"horizontalLayout")
+        self.horizontalLayout.setContentsMargins(0, 0, 0, 0)
         self.splitter = QSplitter(PswdManagerWidget)
         self.splitter.setObjectName(u"splitter")
         self.splitter.setOrientation(Qt.Orientation.Horizontal)
@@ -38,7 +40,9 @@ class Ui_PswdManagerWidget(object):
         sizePolicy.setHeightForWidth(self.file_tree_widget.sizePolicy().hasHeightForWidth())
         self.file_tree_widget.setSizePolicy(sizePolicy)
         self.verticalLayout_2 = QVBoxLayout(self.file_tree_widget)
+        self.verticalLayout_2.setSpacing(0)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
+        self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
         self.file_tree_view = QTreeView(self.file_tree_widget)
         self.file_tree_view.setObjectName(u"file_tree_view")
         sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
@@ -50,8 +54,10 @@ class Ui_PswdManagerWidget(object):
         self.verticalLayout_2.addWidget(self.file_tree_view)
 
         self.horizontalLayout_2 = QHBoxLayout()
+        self.horizontalLayout_2.setSpacing(8)
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
         self.horizontalLayout_2.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
+        self.horizontalLayout_2.setContentsMargins(8, 8, 8, 8)
         self.select_folder_button = QPushButton(self.file_tree_widget)
         self.select_folder_button.setObjectName(u"select_folder_button")
         sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
@@ -77,15 +83,21 @@ class Ui_PswdManagerWidget(object):
         self.master_pswd_page = QWidget()
         self.master_pswd_page.setObjectName(u"master_pswd_page")
         self.verticalLayout_4 = QVBoxLayout(self.master_pswd_page)
+        self.verticalLayout_4.setSpacing(0)
         self.verticalLayout_4.setObjectName(u"verticalLayout_4")
+        self.verticalLayout_4.setContentsMargins(0, 0, 0, 0)
         self.verticalSpacer_2 = QSpacerItem(441, 215, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.verticalLayout_4.addItem(self.verticalSpacer_2)
 
         self.grid_layout = QGridLayout()
+        self.grid_layout.setSpacing(10)
         self.grid_layout.setObjectName(u"grid_layout")
         self.login_label = QLabel(self.master_pswd_page)
         self.login_label.setObjectName(u"login_label")
+        font = QFont()
+        font.setPointSize(9)
+        self.login_label.setFont(font)
         self.login_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.grid_layout.addWidget(self.login_label, 0, 2, 1, 1)
@@ -102,7 +114,7 @@ class Ui_PswdManagerWidget(object):
         sizePolicy3.setHeightForWidth(self.password_edit.sizePolicy().hasHeightForWidth())
         self.password_edit.setSizePolicy(sizePolicy3)
         self.password_edit.setMinimumSize(QSize(100, 0))
-        self.password_edit.setMaximumSize(QSize(200, 16777215))
+        self.password_edit.setMaximumSize(QSize(250, 16777215))
         self.password_edit.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.password_edit.setAutoFillBackground(False)
         self.password_edit.setEchoMode(QLineEdit.EchoMode.Password)
@@ -147,10 +159,13 @@ class Ui_PswdManagerWidget(object):
         self.pswd_details_page.setObjectName(u"pswd_details_page")
         self.verticalLayout_5 = QVBoxLayout(self.pswd_details_page)
         self.verticalLayout_5.setObjectName(u"verticalLayout_5")
+        self.verticalLayout_5.setContentsMargins(0, 0, 0, 0)
         self.header_widget = QWidget(self.pswd_details_page)
         self.header_widget.setObjectName(u"header_widget")
         self.gridLayout_2 = QGridLayout(self.header_widget)
+        self.gridLayout_2.setSpacing(0)
         self.gridLayout_2.setObjectName(u"gridLayout_2")
+        self.gridLayout_2.setContentsMargins(8, 8, 8, 8)
         self.revision_label = QLabel(self.header_widget)
         self.revision_label.setObjectName(u"revision_label")
 
@@ -160,10 +175,6 @@ class Ui_PswdManagerWidget(object):
         self.revision_value_label.setObjectName(u"revision_value_label")
 
         self.gridLayout_2.addWidget(self.revision_value_label, 2, 1, 1, 1)
-
-        self.horizontalSpacer_2 = QSpacerItem(50, 20, QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Minimum)
-
-        self.gridLayout_2.addItem(self.horizontalSpacer_2, 3, 0, 1, 1)
 
         self.updated_at_value_label = QLabel(self.header_widget)
         self.updated_at_value_label.setObjectName(u"updated_at_value_label")
@@ -194,6 +205,14 @@ class Ui_PswdManagerWidget(object):
 
         self.gridLayout_2.addWidget(self.label, 1, 4, 1, 1)
 
+        self.horizontalSpacer_11 = QSpacerItem(80, 20, QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Minimum)
+
+        self.gridLayout_2.addItem(self.horizontalSpacer_11, 3, 2, 1, 1)
+
+        self.horizontalSpacer_2 = QSpacerItem(80, 20, QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Minimum)
+
+        self.gridLayout_2.addItem(self.horizontalSpacer_2, 3, 0, 1, 1)
+
 
         self.verticalLayout_5.addWidget(self.header_widget)
 
@@ -205,14 +224,22 @@ class Ui_PswdManagerWidget(object):
         self.entry_widget.setObjectName(u"entry_widget")
         self.gridLayout_3 = QGridLayout(self.entry_widget)
         self.gridLayout_3.setObjectName(u"gridLayout_3")
+        self.gridLayout_3.setHorizontalSpacing(8)
+        self.gridLayout_3.setVerticalSpacing(6)
+        self.gridLayout_3.setContentsMargins(8, 8, 8, 8)
+        self.username_value_label = QLabel(self.entry_widget)
+        self.username_value_label.setObjectName(u"username_value_label")
+
+        self.gridLayout_3.addWidget(self.username_value_label, 2, 2, 1, 2)
+
         self.horizontalSpacer_9 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.gridLayout_3.addItem(self.horizontalSpacer_9, 5, 2, 1, 1)
+        self.gridLayout_3.addItem(self.horizontalSpacer_9, 6, 2, 1, 1)
 
-        self.url_label = QLabel(self.entry_widget)
-        self.url_label.setObjectName(u"url_label")
+        self.url_copy_button = QPushButton(self.entry_widget)
+        self.url_copy_button.setObjectName(u"url_copy_button")
 
-        self.gridLayout_3.addWidget(self.url_label, 4, 0, 1, 1)
+        self.gridLayout_3.addWidget(self.url_copy_button, 5, 4, 1, 1)
 
         self.url_value_label = QLabel(self.entry_widget)
         self.url_value_label.setObjectName(u"url_value_label")
@@ -227,39 +254,7 @@ class Ui_PswdManagerWidget(object):
         self.url_value_label.setOpenExternalLinks(False)
         self.url_value_label.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
 
-        self.gridLayout_3.addWidget(self.url_value_label, 4, 2, 1, 1)
-
-        self.horizontalSpacer_10 = QSpacerItem(50, 20, QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Minimum)
-
-        self.gridLayout_3.addItem(self.horizontalSpacer_10, 5, 0, 1, 1)
-
-        self.pswd_copy_button = QPushButton(self.entry_widget)
-        self.pswd_copy_button.setObjectName(u"pswd_copy_button")
-        sizePolicy4.setHeightForWidth(self.pswd_copy_button.sizePolicy().hasHeightForWidth())
-        self.pswd_copy_button.setSizePolicy(sizePolicy4)
-
-        self.gridLayout_3.addWidget(self.pswd_copy_button, 3, 4, 1, 1)
-
-        self.entry_id_label = QLabel(self.entry_widget)
-        self.entry_id_label.setObjectName(u"entry_id_label")
-        self.entry_id_label.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
-
-        self.gridLayout_3.addWidget(self.entry_id_label, 0, 0, 1, 1)
-
-        self.title_label = QLabel(self.entry_widget)
-        self.title_label.setObjectName(u"title_label")
-
-        self.gridLayout_3.addWidget(self.title_label, 1, 0, 1, 1)
-
-        self.pswd_label = QLabel(self.entry_widget)
-        self.pswd_label.setObjectName(u"pswd_label")
-
-        self.gridLayout_3.addWidget(self.pswd_label, 3, 0, 1, 1)
-
-        self.url_copy_button = QPushButton(self.entry_widget)
-        self.url_copy_button.setObjectName(u"url_copy_button")
-
-        self.gridLayout_3.addWidget(self.url_copy_button, 4, 4, 1, 1)
+        self.gridLayout_3.addWidget(self.url_value_label, 5, 2, 1, 1)
 
         self.username_copy_utton = QPushButton(self.entry_widget)
         self.username_copy_utton.setObjectName(u"username_copy_utton")
@@ -268,15 +263,57 @@ class Ui_PswdManagerWidget(object):
 
         self.gridLayout_3.addWidget(self.username_copy_utton, 2, 4, 1, 1)
 
+        self.horizontalSpacer_10 = QSpacerItem(80, 20, QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Minimum)
+
+        self.gridLayout_3.addItem(self.horizontalSpacer_10, 6, 0, 1, 1)
+
         self.username_label = QLabel(self.entry_widget)
         self.username_label.setObjectName(u"username_label")
 
         self.gridLayout_3.addWidget(self.username_label, 2, 0, 1, 1)
 
+        self.entry_id_value_label = QLabel(self.entry_widget)
+        self.entry_id_value_label.setObjectName(u"entry_id_value_label")
+
+        self.gridLayout_3.addWidget(self.entry_id_value_label, 0, 2, 1, 2)
+
+        self.title_value_label = QLabel(self.entry_widget)
+        self.title_value_label.setObjectName(u"title_value_label")
+
+        self.gridLayout_3.addWidget(self.title_value_label, 1, 2, 1, 2)
+
+        self.pswd_label = QLabel(self.entry_widget)
+        self.pswd_label.setObjectName(u"pswd_label")
+
+        self.gridLayout_3.addWidget(self.pswd_label, 4, 0, 1, 1)
+
+        self.title_label = QLabel(self.entry_widget)
+        self.title_label.setObjectName(u"title_label")
+
+        self.gridLayout_3.addWidget(self.title_label, 1, 0, 1, 1)
+
+        self.entry_id_label = QLabel(self.entry_widget)
+        self.entry_id_label.setObjectName(u"entry_id_label")
+        self.entry_id_label.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
+
+        self.gridLayout_3.addWidget(self.entry_id_label, 0, 0, 1, 1)
+
+        self.url_label = QLabel(self.entry_widget)
+        self.url_label.setObjectName(u"url_label")
+
+        self.gridLayout_3.addWidget(self.url_label, 5, 0, 1, 1)
+
         self.go_to_url_button = QPushButton(self.entry_widget)
         self.go_to_url_button.setObjectName(u"go_to_url_button")
 
-        self.gridLayout_3.addWidget(self.go_to_url_button, 4, 3, 1, 1)
+        self.gridLayout_3.addWidget(self.go_to_url_button, 5, 3, 1, 1)
+
+        self.pswd_copy_button = QPushButton(self.entry_widget)
+        self.pswd_copy_button.setObjectName(u"pswd_copy_button")
+        sizePolicy4.setHeightForWidth(self.pswd_copy_button.sizePolicy().hasHeightForWidth())
+        self.pswd_copy_button.setSizePolicy(sizePolicy4)
+
+        self.gridLayout_3.addWidget(self.pswd_copy_button, 4, 4, 1, 1)
 
         self.pswd_value_edit = QLineEdit(self.entry_widget)
         self.pswd_value_edit.setObjectName(u"pswd_value_edit")
@@ -285,22 +322,7 @@ class Ui_PswdManagerWidget(object):
         self.pswd_value_edit.setReadOnly(True)
         self.pswd_value_edit.setClearButtonEnabled(False)
 
-        self.gridLayout_3.addWidget(self.pswd_value_edit, 3, 2, 1, 2)
-
-        self.username_value_label = QLabel(self.entry_widget)
-        self.username_value_label.setObjectName(u"username_value_label")
-
-        self.gridLayout_3.addWidget(self.username_value_label, 2, 2, 1, 2)
-
-        self.title_value_label = QLabel(self.entry_widget)
-        self.title_value_label.setObjectName(u"title_value_label")
-
-        self.gridLayout_3.addWidget(self.title_value_label, 1, 2, 1, 2)
-
-        self.entry_id_value_label = QLabel(self.entry_widget)
-        self.entry_id_value_label.setObjectName(u"entry_id_value_label")
-
-        self.gridLayout_3.addWidget(self.entry_id_value_label, 0, 2, 1, 2)
+        self.gridLayout_3.addWidget(self.pswd_value_edit, 4, 2, 1, 2)
 
 
         self.verticalLayout_5.addWidget(self.entry_widget)
@@ -308,12 +330,26 @@ class Ui_PswdManagerWidget(object):
         self.widget_3 = QWidget(self.pswd_details_page)
         self.widget_3.setObjectName(u"widget_3")
         self.gridLayout = QGridLayout(self.widget_3)
+        self.gridLayout.setSpacing(6)
         self.gridLayout.setObjectName(u"gridLayout")
+        self.gridLayout.setContentsMargins(8, 8, 8, 8)
         self.notes_label = QLabel(self.widget_3)
         self.notes_label.setObjectName(u"notes_label")
         self.notes_label.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
 
         self.gridLayout.addWidget(self.notes_label, 0, 0, 1, 1)
+
+        self.verticalSpacer_4 = QSpacerItem(20, 0, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+
+        self.gridLayout.addItem(self.verticalSpacer_4, 1, 0, 1, 1)
+
+        self.horizontalSpacer_7 = QSpacerItem(80, 20, QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Minimum)
+
+        self.gridLayout.addItem(self.horizontalSpacer_7, 2, 0, 1, 1)
+
+        self.horizontalSpacer_8 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.gridLayout.addItem(self.horizontalSpacer_8, 2, 1, 1, 1)
 
         self.notes_value_label = QLabel(self.widget_3)
         self.notes_value_label.setObjectName(u"notes_value_label")
@@ -321,26 +357,14 @@ class Ui_PswdManagerWidget(object):
         self.notes_value_label.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
         self.notes_value_label.setWordWrap(True)
 
-        self.gridLayout.addWidget(self.notes_value_label, 0, 1, 1, 1)
-
-        self.verticalSpacer_4 = QSpacerItem(20, 0, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
-
-        self.gridLayout.addItem(self.verticalSpacer_4, 1, 0, 1, 1)
-
-        self.horizontalSpacer_7 = QSpacerItem(50, 20, QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Minimum)
-
-        self.gridLayout.addItem(self.horizontalSpacer_7, 2, 0, 1, 1)
-
-        self.horizontalSpacer_8 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-
-        self.gridLayout.addItem(self.horizontalSpacer_8, 1, 1, 1, 1)
+        self.gridLayout.addWidget(self.notes_value_label, 0, 1, 2, 1)
 
 
         self.verticalLayout_5.addWidget(self.widget_3)
 
         self.button_layout_2 = QHBoxLayout()
         self.button_layout_2.setObjectName(u"button_layout_2")
-        self.button_layout_2.setContentsMargins(0, -1, 9, -1)
+        self.button_layout_2.setContentsMargins(8, 8, 8, 8)
         self.horizontalSpacer_4 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.button_layout_2.addItem(self.horizontalSpacer_4)
@@ -366,7 +390,7 @@ class Ui_PswdManagerWidget(object):
 
         self.retranslateUi(PswdManagerWidget)
 
-        self.stacked_widget.setCurrentIndex(0)
+        self.stacked_widget.setCurrentIndex(1)
 
 
         QMetaObject.connectSlotsByName(PswdManagerWidget)
@@ -375,32 +399,58 @@ class Ui_PswdManagerWidget(object):
     def retranslateUi(self, PswdManagerWidget):
         PswdManagerWidget.setWindowTitle(QCoreApplication.translate("PswdManagerWidget", u"Form", None))
         self.select_folder_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Select folder", None))
+        self.select_folder_button.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"secondary", None))
         self.add_file_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Add new file", None))
+        self.add_file_button.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"secondary", None))
         self.login_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Type your master password", None))
         self.show_pswd_check_box.setText(QCoreApplication.translate("PswdManagerWidget", u"show", None))
         self.login_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Login", None))
+        self.login_button.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"primary", None))
         self.revision_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Revisions:", None))
+        self.revision_label.setProperty(u"variant", "")
         self.revision_value_label.setText(QCoreApplication.translate("PswdManagerWidget", u"n", None))
+        self.revision_value_label.setProperty(u"variant", "")
         self.updated_at_value_label.setText(QCoreApplication.translate("PswdManagerWidget", u"dd/mm/rrrr", None))
+        self.updated_at_value_label.setProperty(u"variant", "")
         self.updated_at_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Last update:", None))
+        self.updated_at_label.setProperty(u"variant", "")
         self.vault_uuid_label.setText(QCoreApplication.translate("PswdManagerWidget", u"uuid", None))
+        self.vault_uuid_label.setProperty(u"variant", "")
         self.label.setText(QCoreApplication.translate("PswdManagerWidget", u"mm:ss", None))
-        self.url_label.setText(QCoreApplication.translate("PswdManagerWidget", u"URL", None))
-        self.url_value_label.setText("")
-        self.pswd_copy_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Copy", None))
-        self.entry_id_label.setText(QCoreApplication.translate("PswdManagerWidget", u"ID", None))
-        self.title_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Title", None))
-        self.pswd_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Password", None))
-        self.url_copy_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Copy", None))
-        self.username_copy_utton.setText(QCoreApplication.translate("PswdManagerWidget", u"Copy", None))
-        self.username_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Username", None))
-        self.go_to_url_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Go to", None))
+        self.label.setProperty(u"variant", "")
         self.username_value_label.setText(QCoreApplication.translate("PswdManagerWidget", u"TextLabel", None))
-        self.title_value_label.setText(QCoreApplication.translate("PswdManagerWidget", u"TextLabel", None))
+        self.username_value_label.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"pill", None))
+        self.url_copy_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Copy", None))
+        self.url_copy_button.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"primary", None))
+        self.url_value_label.setText("")
+        self.url_value_label.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"pill", None))
+        self.username_copy_utton.setText(QCoreApplication.translate("PswdManagerWidget", u"Copy", None))
+        self.username_copy_utton.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"primary", None))
+        self.username_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Username", None))
+        self.username_label.setProperty(u"variant", "")
         self.entry_id_value_label.setText(QCoreApplication.translate("PswdManagerWidget", u"id", None))
+        self.entry_id_value_label.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"pill", None))
+        self.title_value_label.setText(QCoreApplication.translate("PswdManagerWidget", u"TextLabel", None))
+        self.title_value_label.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"pill", None))
+        self.pswd_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Password", None))
+        self.pswd_label.setProperty(u"variant", "")
+        self.title_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Title", None))
+        self.title_label.setProperty(u"variant", "")
+        self.entry_id_label.setText(QCoreApplication.translate("PswdManagerWidget", u"ID", None))
+        self.entry_id_label.setProperty(u"variant", "")
+        self.url_label.setText(QCoreApplication.translate("PswdManagerWidget", u"URL", None))
+        self.url_label.setProperty(u"variant", "")
+        self.go_to_url_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Go to", None))
+        self.go_to_url_button.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"primary", None))
+        self.pswd_copy_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Copy", None))
+        self.pswd_copy_button.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"primary", None))
         self.notes_label.setText(QCoreApplication.translate("PswdManagerWidget", u"Notes", None))
-        self.notes_value_label.setText("")
+        self.notes_label.setProperty(u"variant", "")
+        self.notes_value_label.setText(QCoreApplication.translate("PswdManagerWidget", u"dfsfds", None))
+        self.notes_value_label.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"pill", None))
         self.edit_entry_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Edit", None))
+        self.edit_entry_button.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"secondary", None))
         self.close_vault_button.setText(QCoreApplication.translate("PswdManagerWidget", u"Close vault", None))
+        self.close_vault_button.setProperty(u"variant", QCoreApplication.translate("PswdManagerWidget", u"primary", None))
     # retranslateUi
 

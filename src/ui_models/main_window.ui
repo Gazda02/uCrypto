@@ -15,6 +15,21 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QHBoxLayout" name="horizontalLayout_2">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
     <item>
      <widget class="QTabWidget" name="tab_widget">
       <property name="currentIndex">
@@ -41,8 +56,9 @@
      <property name="title">
       <string>Theme</string>
      </property>
-     <addaction name="actionLight"/>
-     <addaction name="actionDark"/>
+     <addaction name="actionSetLightTheme"/>
+     <addaction name="actionSetDarkTheme"/>
+     <addaction name="actionSetHighContrastTheme"/>
     </widget>
     <addaction name="menuTheme"/>
    </widget>
@@ -62,20 +78,29 @@
    <addaction name="menuAbout"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
-  <action name="actionLight">
+  <action name="actionSetLightTheme">
    <property name="checkable">
     <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>false</bool>
    </property>
    <property name="text">
     <string>Light</string>
    </property>
+   <property name="toolTip">
+    <string>Light theme</string>
+   </property>
   </action>
-  <action name="actionDark">
+  <action name="actionSetDarkTheme">
    <property name="checkable">
     <bool>true</bool>
    </property>
    <property name="text">
     <string>Dark</string>
+   </property>
+   <property name="toolTip">
+    <string>Dark theme</string>
    </property>
   </action>
   <action name="actionPassword_manager">
@@ -87,6 +112,17 @@
    </property>
    <property name="text">
     <string>Password manager</string>
+   </property>
+  </action>
+  <action name="actionSetHighContrastTheme">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>High contrast</string>
+   </property>
+   <property name="toolTip">
+    <string>High contrast theme</string>
    </property>
   </action>
  </widget>

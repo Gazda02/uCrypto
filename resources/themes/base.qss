@@ -1,0 +1,231 @@
+/* Base (shared). Theme colors are defined in dark.qss / light.qss */
+
+* {
+    font-size: 10pt;
+}
+
+/* ---------- Main / Menu / Status with separators only at junctions ---------- */
+QMainWindow {
+    /* background set in theme */
+}
+
+QMenuBar {
+    padding: 4px 4px;
+    border: none;
+    border-bottom: 1px solid; /* color from theme via palette; theme sets it explicitly */
+}
+
+QStatusBar {
+    padding: 4px 8px;
+    border: none;
+    border-top: 1px solid; /* color from theme */
+}
+
+/* ---------- Menu bar hover pill ---------- */
+QMenuBar::item {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: transparent;
+}
+
+QMenuBar::item:selected {
+    /* hover on top bar item: background = helper */
+    border-radius: 8px;
+}
+
+/* ---------- Popup menu ---------- */
+QMenu {
+    padding: 6px;
+    border-radius: 10px;
+}
+
+QMenu::item {
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin: 2px 2px;
+}
+
+QMenu::item:selected {
+    /* selected in dropdown: background = primary */
+    border-radius: 8px;
+}
+
+/* ---------- TabWidget ---------- */
+QTabWidget::pane {
+    border: none;
+    border-top: 1px solid; /* helper */
+}
+
+QTabBar::tab {
+    padding: 8px 12px;
+    margin-right: 4px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+}
+
+QTabBar::tab:hover {
+    border-bottom-width: 2px;
+}
+
+QTabBar::tab:selected {
+    border-bottom-width: 2px;
+}
+
+/* ---------- Views ---------- */
+QTreeView, QListView, QTableView {
+    border-radius: 10px;
+    padding: 0px;
+    margin: 8px;
+    /*border: 1px solid; /* helper */
+    outline: 0;
+    selection-background-color: transparent;
+}
+
+QTreeView::item, QListView::item, QTableView::item {
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+QTreeView::item:hover, QListView::item:hover, QTableView::item:hover {
+    border-radius: 8px;
+}
+
+QTreeView::item:selected, QListView::item:selected, QTableView::item:selected {
+    border-radius: 8px;
+    border: 1px solid; /* primary */
+}
+
+/* ---------- ListView ---------- */
+QListView {
+    border: 1px solid;
+}
+
+QListView#entry_list {
+    margin: 0px;
+}
+
+/* ---------- TreeView ----------
+QTreeView::branch {
+    background: none;
+    border-image: none;
+    image: none;
+}
+
+QTreeView::branch:!adjoins-item {
+    image: none;
+}
+
+QTreeView::branch:adjoins-item:!has-children {
+    image: url(":/icons/lock.png");
+}
+
+QTreeView::branch:adjoins-item:has-children {
+    image: url(":/icons/unlock.png");
+}*/
+
+/* ---------- Buttons (variants via property) ---------- */
+QPushButton, QToolButton {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+
+QPushButton:disabled, QToolButton:disabled {
+    /* setted by themes */
+}
+
+/* Hover/pressed behavior: "zapadanie" (slight translate effect via padding change) */
+QPushButton:hover, QToolButton:hover {
+    /* theme sets colors; we add a subtle border emphasis */
+}
+
+QPushButton:pressed, QToolButton:pressed {
+    padding-top: 8px;
+    padding-bottom: 6px;
+}
+
+/* primary */
+QPushButton[variant="primary"], QToolButton[variant="primary"] {
+    border-width: 1px;
+}
+
+/* secondary */
+QPushButton[variant="secondary"], QToolButton[variant="secondary"] {
+    border-width: 1px;
+}
+
+/* danger */
+QPushButton[variant="danger"], QToolButton[variant="danger"] {
+    border-width: 1px;
+}
+
+/* ---------- CheckBox / RadioButton ---------- */
+QCheckBox, QRadioButton {
+    spacing: 8px;
+}
+
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px; /* radio overridden */
+    border: 1px solid;    /* helper */
+    background: transparent;
+}
+
+QRadioButton::indicator {
+    border-radius: 8px;
+}
+
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    border: 1px solid; /* primary */
+}
+
+/* ---------- Labels ---------- */
+QLabel[variant="pill"] {
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+/* ---------- Edits ---------- */
+QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid; /* edit border color from theme */
+}
+
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus {
+    border-width: 2px;
+}
+
+QLineEdit:read-only {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 10px;
+}
+
+/* ---------- Slider ---------- */
+QSlider::groove:horizontal {
+    height: 6px;
+    border-radius: 3px;
+}
+
+QSlider::handle:horizontal {
+    width: 14px;
+    margin: -6px 0;
+    border-radius: 7px;
+}
+
+/* ---------- Splitter ---------- */
+QSplitter {
+    padding: 0px;
+    margin: 0px;
+/*border: 1px solid; /* helper
+border-color: #ff0000;*/
+}
+
+QSplitter::handle {
+    width: 4px;
+    padding: 0px;
+    margin: 8px;
+}

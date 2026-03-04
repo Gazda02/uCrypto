@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>600</width>
-    <height>400</height>
+    <height>383</height>
    </rect>
   </property>
   <property name="baseSize">
@@ -20,6 +20,18 @@
    <string>Dialog</string>
   </property>
   <layout class="QGridLayout" name="gridLayout_3">
+   <property name="leftMargin">
+    <number>8</number>
+   </property>
+   <property name="topMargin">
+    <number>8</number>
+   </property>
+   <property name="rightMargin">
+    <number>8</number>
+   </property>
+   <property name="bottomMargin">
+    <number>8</number>
+   </property>
    <item row="1" column="0">
     <layout class="QHBoxLayout" name="button_layout">
      <item>
@@ -29,6 +41,9 @@
        </property>
        <property name="text">
         <string>Previous</string>
+       </property>
+       <property name="variant" stdset="0">
+        <string>secondary</string>
        </property>
       </widget>
      </item>
@@ -50,6 +65,9 @@
        <property name="text">
         <string>Next</string>
        </property>
+       <property name="variant" stdset="0">
+        <string>primary</string>
+       </property>
       </widget>
      </item>
     </layout>
@@ -57,10 +75,22 @@
    <item row="0" column="0">
     <widget class="QStackedWidget" name="stackedWidget">
      <property name="currentIndex">
-      <number>0</number>
+      <number>4</number>
      </property>
      <widget class="QWidget" name="master_pswd_page">
       <layout class="QVBoxLayout" name="verticalLayout_6">
+       <property name="leftMargin">
+        <number>8</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>8</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
        <item>
         <widget class="QLabel" name="header_master_lable">
          <property name="font">
@@ -179,6 +209,18 @@
      </widget>
      <widget class="QWidget" name="parameters_page">
       <layout class="QVBoxLayout" name="verticalLayout_8">
+       <property name="leftMargin">
+        <number>8</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>8</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
        <item>
         <spacer name="verticalSpacer_12">
          <property name="orientation">
@@ -198,6 +240,18 @@
           <string>Select key parameters</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_7">
+          <property name="leftMargin">
+           <number>8</number>
+          </property>
+          <property name="topMargin">
+           <number>8</number>
+          </property>
+          <property name="rightMargin">
+           <number>8</number>
+          </property>
+          <property name="bottomMargin">
+           <number>8</number>
+          </property>
           <item>
            <widget class="QRadioButton" name="low_radio_button">
             <property name="toolTip">
@@ -293,6 +347,18 @@
      </widget>
      <widget class="QWidget" name="custom_parameters_page">
       <layout class="QGridLayout" name="gridLayout_4">
+       <property name="leftMargin">
+        <number>8</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>8</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
        <item row="9" column="1">
         <widget class="QSlider" name="parallelism_slider">
          <property name="minimum">
@@ -326,7 +392,7 @@
         <widget class="QLineEdit" name="memory_cost_edit">
          <property name="maximumSize">
           <size>
-           <width>35</width>
+           <width>55</width>
            <height>16777215</height>
           </size>
          </property>
@@ -339,7 +405,7 @@
         <widget class="QLineEdit" name="parallelism_edit">
          <property name="maximumSize">
           <size>
-           <width>35</width>
+           <width>55</width>
            <height>16777215</height>
           </size>
          </property>
@@ -384,7 +450,7 @@
          </property>
          <property name="maximumSize">
           <size>
-           <width>35</width>
+           <width>55</width>
            <height>16777215</height>
           </size>
          </property>
@@ -421,22 +487,6 @@
           </size>
          </property>
         </spacer>
-       </item>
-       <item row="0" column="1">
-        <widget class="QLabel" name="header_parameters_label">
-         <property name="font">
-          <font>
-           <family>Arial</family>
-           <pointsize>12</pointsize>
-          </font>
-         </property>
-         <property name="text">
-          <string>Select Argon parameters</string>
-         </property>
-         <property name="alignment">
-          <set>Qt::AlignmentFlag::AlignCenter</set>
-         </property>
-        </widget>
        </item>
        <item row="0" column="3">
         <spacer name="horizontalSpacer_7">
@@ -507,10 +557,38 @@
          </property>
         </spacer>
        </item>
+       <item row="0" column="1" colspan="2">
+        <widget class="QLabel" name="header_parameters_label">
+         <property name="font">
+          <font>
+           <family>Arial</family>
+           <pointsize>12</pointsize>
+          </font>
+         </property>
+         <property name="text">
+          <string>Select Argon parameters</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
       </layout>
      </widget>
      <widget class="QWidget" name="salt_generation_page">
       <layout class="QVBoxLayout" name="verticalLayout_2">
+       <property name="leftMargin">
+        <number>8</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>8</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
        <item>
         <spacer name="verticalSpacer_3">
          <property name="orientation">
@@ -536,6 +614,15 @@
           <bool>false</bool>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_4">
+          <property name="leftMargin">
+           <number>8</number>
+          </property>
+          <property name="topMargin">
+           <number>8</number>
+          </property>
+          <property name="rightMargin">
+           <number>8</number>
+          </property>
           <item>
            <widget class="QRadioButton" name="by_system_radio_button">
             <property name="text">
@@ -576,6 +663,18 @@
      </widget>
      <widget class="QWidget" name="mouse_generation_page">
       <layout class="QVBoxLayout" name="verticalLayout_3">
+       <property name="leftMargin">
+        <number>8</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>8</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
        <item>
         <widget class="QLabel" name="header_mouse_label">
          <property name="font">
@@ -622,6 +721,18 @@
      </widget>
      <widget class="QWidget" name="final_page">
       <layout class="QVBoxLayout" name="verticalLayout_5">
+       <property name="leftMargin">
+        <number>8</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
+       </property>
+       <property name="rightMargin">
+        <number>8</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
        <item>
         <widget class="QLabel" name="header_final_lable">
          <property name="font">
@@ -669,6 +780,9 @@
            </property>
            <property name="text">
             <string>Encrypt</string>
+           </property>
+           <property name="variant" stdset="0">
+            <string>primary</string>
            </property>
           </widget>
          </item>
