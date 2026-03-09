@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from importlib.metadata import entry_points
 from pathlib import Path
 from typing import Optional
 

@@ -5,8 +5,7 @@ from PySide6.QtGui import QActionGroup
 from PySide6.QtWidgets import QMainWindow, QApplication
 
 from vaultapp.generated import Ui_MainWindow
-from .pswd_manager_widget import PswdManagerWidget
-from resources.generated import resources_rc #this is used by Qt but PyCharm doesn't see it
+from .pswd_manager.pswd_manager_widget import PswdManagerWidget
 
 
 class MainWindow(QMainWindow):

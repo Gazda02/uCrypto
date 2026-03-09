@@ -1,15 +1,14 @@
 from __future__ import annotations
 
 import random
-from datetime import datetime
 
 from PySide6.QtWidgets import QDialog, QMessageBox, QLineEdit
 
 from vaultapp.generated import Ui_FileNewDialog
 from vaultapp.models import DataVault
 from vaultapp.services.vault_service import VaultService
-from vaultapp.ui.file_edit_widget import FileEditWidget
 from vaultapp.crypto.mouse_entropy import MouseEntropyCollector
+from .file_edit_widget import FileEditWidget
 
 
 class FileNewDialog(QDialog):
