@@ -67,6 +67,7 @@
      <string>Tabs</string>
     </property>
     <addaction name="actionPassword_manager"/>
+    <addaction name="actionPassword_generator"/>
    </widget>
    <widget class="QMenu" name="menuAbout">
     <property name="title">
@@ -123,6 +124,11 @@
    </property>
    <property name="toolTip">
     <string>High contrast theme</string>
+   </property>
+  </action>
+  <action name="actionPassword_generator">
+   <property name="text">
+    <string>Password generator</string>
    </property>
   </action>
  </widget>
