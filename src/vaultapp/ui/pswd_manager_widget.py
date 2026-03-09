@@ -88,6 +88,8 @@ class PswdManagerWidget(QWidget):
         self._vault_service.set_path(path)
 
     def _load_json_files(self, folder: Path) -> None:
+        self._open_vaults = {}
+        self.ui.stacked_widget.setCurrentWidget(self.ui.master_pswd_page)
         self._model.removeRows(0, self._model.rowCount())
 
         count = 0
