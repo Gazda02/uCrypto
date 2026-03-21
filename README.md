@@ -59,5 +59,11 @@ The long-term goal is for uCrypto to become a “Swiss army knife” for practic
 
 ## Notes
 
-- Packaging/installer is planned; the project currently runs in a development setup.
-- Screenshots and license information are not included yet.
+> [!NOTE]
+> Packaging/installer is planned; the project currently runs in a development setup.
+
+> [!NOTE]
+> Screenshots and license information are not included yet.
+
+> [!IMPORTANT]
+> The current version is still under active development and is not feature-complete. Bugs and breaking changes may occur.
