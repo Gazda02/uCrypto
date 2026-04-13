@@ -18,14 +18,14 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
 from PySide6.QtWidgets import (QApplication, QLabel, QProgressBar, QSizePolicy,
     QSpacerItem, QVBoxLayout, QWidget)
 
-class Ui_mouse_movement_widget(object):
-    def setupUi(self, mouse_movement_widget):
-        if not mouse_movement_widget.objectName():
-            mouse_movement_widget.setObjectName(u"mouse_movement_widget")
-        mouse_movement_widget.resize(702, 445)
-        self.verticalLayout = QVBoxLayout(mouse_movement_widget)
+class Ui_MouseMovementWidget(object):
+    def setupUi(self, MouseMovementWidget):
+        if not MouseMovementWidget.objectName():
+            MouseMovementWidget.setObjectName(u"MouseMovementWidget")
+        MouseMovementWidget.resize(702, 445)
+        self.verticalLayout = QVBoxLayout(MouseMovementWidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.header_mouse_label = QLabel(mouse_movement_widget)
+        self.header_mouse_label = QLabel(MouseMovementWidget)
         self.header_mouse_label.setObjectName(u"header_mouse_label")
         font = QFont()
         font.setFamilies([u"Arial"])
@@ -39,7 +39,7 @@ class Ui_mouse_movement_widget(object):
 
         self.verticalLayout.addItem(self.verticalSpacer_2)
 
-        self.data_progress_bar = QProgressBar(mouse_movement_widget)
+        self.data_progress_bar = QProgressBar(MouseMovementWidget)
         self.data_progress_bar.setObjectName(u"data_progress_bar")
         self.data_progress_bar.setValue(0)
         self.data_progress_bar.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -47,14 +47,14 @@ class Ui_mouse_movement_widget(object):
         self.verticalLayout.addWidget(self.data_progress_bar)
 
 
-        self.retranslateUi(mouse_movement_widget)
+        self.retranslateUi(MouseMovementWidget)
 
-        QMetaObject.connectSlotsByName(mouse_movement_widget)
+        QMetaObject.connectSlotsByName(MouseMovementWidget)
     # setupUi
 
-    def retranslateUi(self, mouse_movement_widget):
-        mouse_movement_widget.setWindowTitle(QCoreApplication.translate("mouse_movement_widget", u"Form", None))
-        self.header_mouse_label.setText(QCoreApplication.translate("mouse_movement_widget", u"Drag mouse in random way", None))
+    def retranslateUi(self, MouseMovementWidget):
+        MouseMovementWidget.setWindowTitle(QCoreApplication.translate("MouseMovementWidget", u"Form", None))
+        self.header_mouse_label.setText(QCoreApplication.translate("MouseMovementWidget", u"Drag mouse in random way", None))
         self.data_progress_bar.setFormat("")
     # retranslateUi
 
