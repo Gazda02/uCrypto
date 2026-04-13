@@ -6,6 +6,8 @@ from PySide6.QtWidgets import QMainWindow, QApplication
 
 from vaultapp.generated import Ui_MainWindow
 from .pswd_manager.pswd_manager_widget import PswdManagerWidget
+from .pswd_generator.pswd_generator_widget import PswdGeneratorWidget
+from resources.generated import resources_rc
 
 
 class MainWindow(QMainWindow):
@@ -16,9 +18,11 @@ class MainWindow(QMainWindow):
         self._setup_theme_menu()
 
         self._pswd_manager_widget = PswdManagerWidget()
+        self._pswd_generator_widget = PswdGeneratorWidget()
         self._pswd_manager_widget.update_status_request.connect(self._update_statusbar)
 
-        self.ui.tab_widget.insertTab(0, self._pswd_manager_widget, self._pswd_manager_widget.get_name())
+        self.ui.tab_widget.addTab(self._pswd_manager_widget, self._pswd_manager_widget.NAME)
+        self.ui.tab_widget.addTab(self._pswd_generator_widget, self._pswd_generator_widget.NAME)
 
         self.ui.actionSetLightTheme.triggered.connect(lambda: self._apply_theme("light"))
         self.ui.actionSetDarkTheme.triggered.connect(lambda: self._apply_theme("dark"))
@@ -85,16 +89,16 @@ class MainWindow(QMainWindow):
         else:
             self.ui.actionSetDarkTheme.setChecked(True)
 
-    @staticmethod
-    def _read_qss(resource_path: str) -> str:
+    def _read_qss(self, resource_path: str) -> str:
         f = QFile(resource_path)
         if not f.open(QIODevice.ReadOnly | QIODevice.Text):
-            print('chuj')
+            print('Cannot open resource file')
             return ""
         try:
             return bytes(f.readAll()).decode("utf-8")
         except Exception:
-            raise Exception('Could not read QS')
+            print('Could not read QS')
+            return ''
             #TODO prawidłowe wyjątki
         finally:
             f.close()

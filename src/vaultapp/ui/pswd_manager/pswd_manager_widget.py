@@ -16,6 +16,8 @@ from .file_new_dialog import FileNewDialog
 
 
 class PswdManagerWidget(QWidget):
+    NAME = "Password Manager"
+
     update_status_request = Signal(str)
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
@@ -23,7 +25,6 @@ class PswdManagerWidget(QWidget):
         self.ui = Ui_PswdManagerWidget()
         self.ui.setupUi(self)
 
-        self._name = 'Password Manager'
         self._filename_to_open: str | None = None
         self._open_vaults: dict[str, DataVault] = {}
         self._vault_service = VaultService(VaultStoreJson(None))
@@ -281,9 +282,6 @@ class PswdManagerWidget(QWidget):
     def closeEvent(self, event) -> None:
         self._open_vaults.clear()
         super().closeEvent(event)
-
-    def get_name(self) -> str:
-        return self._name
 
     def get_path(self) -> Path:
         return self._vault_service.get_path()
