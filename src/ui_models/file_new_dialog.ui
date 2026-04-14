@@ -75,7 +75,7 @@
    <item row="0" column="0">
     <widget class="QStackedWidget" name="stackedWidget">
      <property name="currentIndex">
-      <number>4</number>
+      <number>5</number>
      </property>
      <widget class="QWidget" name="master_pswd_page">
       <layout class="QVBoxLayout" name="verticalLayout_6">
@@ -676,44 +676,9 @@
         <number>8</number>
        </property>
        <item>
-        <widget class="QLabel" name="header_mouse_label">
-         <property name="font">
-          <font>
-           <family>Arial</family>
-           <pointsize>12</pointsize>
-          </font>
-         </property>
+        <widget class="QLabel" name="error_lable_2">
          <property name="text">
-          <string>Drag mouse in random way</string>
-         </property>
-         <property name="alignment">
-          <set>Qt::AlignmentFlag::AlignCenter</set>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_7">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>40</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QProgressBar" name="progress_bar">
-         <property name="value">
-          <number>0</number>
-         </property>
-         <property name="alignment">
-          <set>Qt::AlignmentFlag::AlignCenter</set>
-         </property>
-         <property name="format">
-          <string/>
+          <string>Woops... something went wrong</string>
          </property>
         </widget>
        </item>
@@ -844,7 +809,7 @@
  <resources/>
  <connections/>
  <buttongroups>
-  <buttongroup name="salt_button_group"/>
   <buttongroup name="parameters_button_group"/>
+  <buttongroup name="salt_button_group"/>
  </buttongroups>
 </ui>

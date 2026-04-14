@@ -329,23 +329,10 @@ class Ui_FileNewDialog(object):
         self.verticalLayout_3 = QVBoxLayout(self.mouse_generation_page)
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
         self.verticalLayout_3.setContentsMargins(8, 8, 8, 8)
-        self.header_mouse_label = QLabel(self.mouse_generation_page)
-        self.header_mouse_label.setObjectName(u"header_mouse_label")
-        self.header_mouse_label.setFont(font)
-        self.header_mouse_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.error_lable_2 = QLabel(self.mouse_generation_page)
+        self.error_lable_2.setObjectName(u"error_lable_2")
 
-        self.verticalLayout_3.addWidget(self.header_mouse_label)
-
-        self.verticalSpacer_7 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
-
-        self.verticalLayout_3.addItem(self.verticalSpacer_7)
-
-        self.progress_bar = QProgressBar(self.mouse_generation_page)
-        self.progress_bar.setObjectName(u"progress_bar")
-        self.progress_bar.setValue(0)
-        self.progress_bar.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        self.verticalLayout_3.addWidget(self.progress_bar)
+        self.verticalLayout_3.addWidget(self.error_lable_2)
 
         self.stackedWidget.addWidget(self.mouse_generation_page)
         self.final_page = QWidget()
@@ -416,7 +403,7 @@ class Ui_FileNewDialog(object):
 
         self.retranslateUi(FileNewDialog)
 
-        self.stackedWidget.setCurrentIndex(4)
+        self.stackedWidget.setCurrentIndex(5)
 
 
         QMetaObject.connectSlotsByName(FileNewDialog)
@@ -466,8 +453,7 @@ class Ui_FileNewDialog(object):
         self.select_salt_box.setTitle(QCoreApplication.translate("FileNewDialog", u"Choose salt generation", None))
         self.by_system_radio_button.setText(QCoreApplication.translate("FileNewDialog", u"by system", None))
         self.by_mouse_radio_button.setText(QCoreApplication.translate("FileNewDialog", u"by mouse movement", None))
-        self.header_mouse_label.setText(QCoreApplication.translate("FileNewDialog", u"Drag mouse in random way", None))
-        self.progress_bar.setFormat("")
+        self.error_lable_2.setText(QCoreApplication.translate("FileNewDialog", u"Woops... something went wrong", None))
         self.header_final_lable.setText(QCoreApplication.translate("FileNewDialog", u"Lock your data", None))
         self.encrypt_button.setText(QCoreApplication.translate("FileNewDialog", u"Encrypt", None))
         self.encrypt_button.setProperty(u"variant", QCoreApplication.translate("FileNewDialog", u"primary", None))
