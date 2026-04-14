@@ -101,12 +101,11 @@ def test_save_vault_with_profile_writes_header(monkeypatch, vault_fixture, filen
         password="secret",
         salt=b"\x01" * 16,
         profile="medium",
-        vault_id="vault-1",
     )
 
-    assert store.header["format"] == "qtpy-vault"
-    assert store.header["version"] == 1
-    assert store.header["vault_id"] == "vault-1"
+    assert store.header["format"] == service.FORMAT
+    assert store.header["version"] == service.VERSION
+    assert store.header["vault_id"] == vault.vault_uuid
     assert isinstance(store.header["kdf"]["salt"], str)
     assert store.payload == b"payload"
 
