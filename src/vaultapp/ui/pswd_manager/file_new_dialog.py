@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QDialog, QMessageBox, QLineEdit
 from vaultapp.generated import Ui_FileNewDialog
 from vaultapp.models import DataVault
 from vaultapp.services.vault_service import VaultService
-from vaultapp.crypto.mouse_entropy import MouseEntropyCollector
+from vaultapp.ui.utils import MouseMovementWidget
 from .file_edit_widget import FileEditWidget
 
 
@@ -20,12 +20,11 @@ class FileNewDialog(QDialog):
         self.ui.setupUi(self)
 
         self._entropy_done = False
-        self._entropy = MouseEntropyCollector(parent=self)
-        self._entropy.progress_changed.connect(self.ui.progress_bar.setValue)
-        self._entropy.entropy_ready.connect(self._on_entropy_ready)
+        self._mouse_movement_widget = MouseMovementWidget(parent=self)
 
         # zawsze startujemy od page 0
         self.ui.stackedWidget.setCurrentIndex(0)
+        self._replace_page(5, self._mouse_movement_widget)
 
         # podmiana page 1 na FileEditWidget
         self._file_edit_widget = FileEditWidget(parent=self)
@@ -41,6 +40,8 @@ class FileNewDialog(QDialog):
     def _connect_signals(self) -> None:
         self.ui.prev_button.clicked.connect(self._on_prev)
         self.ui.next_button.clicked.connect(self._on_next)
+
+        self._mouse_movement_widget.entropy_ready.connect(self._on_entropy_ready)
 
         self.ui.encrypt_button.clicked.connect(self._on_encrypt_clicked)
 
@@ -98,8 +99,8 @@ class FileNewDialog(QDialog):
         if current == 4 and not self.ui.custom_radio_button.isChecked():
             self.ui.stackedWidget.setCurrentIndex(2)
 
-        elif current == 5 and self._entropy.is_running():
-            self._entropy.stop()
+        elif current == 5 and not self._entropy_done:
+            self._mouse_movement_widget.stop_collection()
 
         elif current == 6 and self.ui.by_system_radio_button.isChecked():
             self.ui.stackedWidget.setCurrentIndex(4)
@@ -137,14 +138,15 @@ class FileNewDialog(QDialog):
 
     def _enter_mouse_entropy_page(self) -> None:
         self._entropy_done = False
-        self.ui.progress_bar.setValue(0)
-        self._entropy.start(self.ui.mouse_generation_page)
+        self._mouse_movement_widget.start_collection()
         self._update_buttons()
 
     def _on_entropy_ready(self, result) -> None:
         self._mouse_entropy = result.data
         self._entropy_done = True
         self._update_buttons()
+        print(result)
+        print(len(result.data))
 
     def _on_encrypt_clicked(self) -> None:
         self.ui.encrypt_progress_bar.setValue(0)
