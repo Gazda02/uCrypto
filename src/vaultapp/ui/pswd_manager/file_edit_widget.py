@@ -20,8 +20,8 @@ class FileEditWidget(QWidget):
         self._model = QStandardItemModel(self)
         self.ui.entry_list.setModel(self._model)
 
-        self.ui.add_button.clicked.connect(self._on_add)
-        self.ui.delete_button.clicked.connect(self._on_delete)
+        self.ui.add_button.clicked.connect(self._on_add_button_clicked)
+        self.ui.delete_button.clicked.connect(self._on_delete_button_clicked)
         self.ui.clear_button.clicked.connect(self._clear_fields)
         self.ui.show_pswd_check_box.checkStateChanged.connect(self._show_password)
         self.ui.entry_list.selectionModel().selectionChanged.connect(self._on_selection_changed)
@@ -30,7 +30,7 @@ class FileEditWidget(QWidget):
             for entry in data_vault.entries:
                 self._upsert_entry_in_model(entry)
 
-    def _on_add(self) -> None:
+    def _on_add_button_clicked(self) -> None:
         entry = Entry(
             title=self.ui.title_edit.text().strip(),
             url=self.ui.url_edit.text().strip(),
@@ -46,7 +46,7 @@ class FileEditWidget(QWidget):
         self.ui.delete_button.setEnabled(False)
         self._clear_fields()
 
-    def _on_delete(self) -> None:
+    def _on_delete_button_clicked(self) -> None:
         row = self._selected_row()
         if row is None:
             return
@@ -75,6 +75,8 @@ class FileEditWidget(QWidget):
         self.ui.delete_button.setEnabled(True)
         self._fill_fields(entry)
 
+    def _on_generate_clicked(self):
+        pass
 
     def _upsert_entry_in_model(self, entry: Entry, row: int | None = None) -> None:
         item = QStandardItem(entry.title)
