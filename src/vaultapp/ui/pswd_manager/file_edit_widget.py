@@ -4,11 +4,12 @@ from typing import List
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QStandardItem, QStandardItemModel
-from PySide6.QtWidgets import QWidget, QLineEdit
+from PySide6.QtWidgets import QWidget, QLineEdit, QVBoxLayout, QDialog
 
 from vaultapp.generated import Ui_FileEditWidget
 from vaultapp.models import DataVault
 from vaultapp.models.entry import Entry
+from vaultapp.ui.pswd_generator import PswdGeneratorDialog
 
 
 class FileEditWidget(QWidget):
@@ -20,11 +21,16 @@ class FileEditWidget(QWidget):
         self._model = QStandardItemModel(self)
         self.ui.entry_list.setModel(self._model)
 
+        self._pswd_generator_dialog = PswdGeneratorDialog(self)
+
         self.ui.add_button.clicked.connect(self._on_add_button_clicked)
         self.ui.delete_button.clicked.connect(self._on_delete_button_clicked)
         self.ui.clear_button.clicked.connect(self._clear_fields)
         self.ui.show_pswd_check_box.checkStateChanged.connect(self._show_password)
         self.ui.entry_list.selectionModel().selectionChanged.connect(self._on_selection_changed)
+        self.ui.generate_button.clicked.connect(self._on_generate_clicked)
+
+        self._pswd_generator_dialog.password_generated.connect(self._set_password)
 
         if data_vault is not None:
             for entry in data_vault.entries:
@@ -76,7 +82,10 @@ class FileEditWidget(QWidget):
         self._fill_fields(entry)
 
     def _on_generate_clicked(self):
-        pass
+        self._pswd_generator_dialog.exec()
+
+    def _set_password(self, password: str) -> None:
+        self.ui.pswd_edit.setText(password)
 
     def _upsert_entry_in_model(self, entry: Entry, row: int | None = None) -> None:
         item = QStandardItem(entry.title)
