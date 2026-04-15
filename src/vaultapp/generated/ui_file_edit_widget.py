@@ -23,7 +23,7 @@ class Ui_FileEditWidget(object):
     def setupUi(self, FileEditWidget):
         if not FileEditWidget.objectName():
             FileEditWidget.setObjectName(u"FileEditWidget")
-        FileEditWidget.resize(731, 589)
+        FileEditWidget.resize(800, 650)
         self.gridLayout = QGridLayout(FileEditWidget)
         self.gridLayout.setObjectName(u"gridLayout")
         self.gridLayout.setContentsMargins(8, 8, 8, 8)
@@ -46,12 +46,6 @@ class Ui_FileEditWidget(object):
 
         self.gridLayout.addWidget(self.header_base_label, 0, 1, 1, 4)
 
-        self.pswd_label = QLabel(FileEditWidget)
-        self.pswd_label.setObjectName(u"pswd_label")
-        self.pswd_label.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
-
-        self.gridLayout.addWidget(self.pswd_label, 6, 4, 1, 1)
-
         self.verticalSpacer_4 = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
         self.gridLayout.addItem(self.verticalSpacer_4, 14, 3, 1, 1)
@@ -60,11 +54,6 @@ class Ui_FileEditWidget(object):
         self.url_edit.setObjectName(u"url_edit")
 
         self.gridLayout.addWidget(self.url_edit, 4, 4, 1, 1)
-
-        self.show_pswd_check_box = QCheckBox(FileEditWidget)
-        self.show_pswd_check_box.setObjectName(u"show_pswd_check_box")
-
-        self.gridLayout.addWidget(self.show_pswd_check_box, 8, 4, 1, 1)
 
         self.title_label = QLabel(FileEditWidget)
         self.title_label.setObjectName(u"title_label")
@@ -161,11 +150,29 @@ class Ui_FileEditWidget(object):
 
         self.gridLayout.addWidget(self.add_button, 13, 3, 1, 1)
 
+        self.show_pswd_check_box = QCheckBox(FileEditWidget)
+        self.show_pswd_check_box.setObjectName(u"show_pswd_check_box")
+        self.show_pswd_check_box.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+
+        self.gridLayout.addWidget(self.show_pswd_check_box, 7, 5, 1, 1)
+
+        self.generate_button = QPushButton(FileEditWidget)
+        self.generate_button.setObjectName(u"generate_button")
+        self.generate_button.setEnabled(True)
+        self.generate_button.setMaximumSize(QSize(16777215, 40))
+
+        self.gridLayout.addWidget(self.generate_button, 8, 4, 1, 1)
+
+        self.pswd_label = QLabel(FileEditWidget)
+        self.pswd_label.setObjectName(u"pswd_label")
+        self.pswd_label.setAlignment(Qt.AlignmentFlag.AlignLeading|Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignTop)
+
+        self.gridLayout.addWidget(self.pswd_label, 6, 4, 1, 1)
+
         QWidget.setTabOrder(self.title_edit, self.url_edit)
         QWidget.setTabOrder(self.url_edit, self.username_edit)
         QWidget.setTabOrder(self.username_edit, self.pswd_edit)
-        QWidget.setTabOrder(self.pswd_edit, self.show_pswd_check_box)
-        QWidget.setTabOrder(self.show_pswd_check_box, self.textEdit)
+        QWidget.setTabOrder(self.pswd_edit, self.textEdit)
         QWidget.setTabOrder(self.textEdit, self.entry_list)
 
         self.retranslateUi(FileEditWidget)
@@ -176,8 +183,6 @@ class Ui_FileEditWidget(object):
     def retranslateUi(self, FileEditWidget):
         FileEditWidget.setWindowTitle(QCoreApplication.translate("FileEditWidget", u"Form", None))
         self.header_base_label.setText(QCoreApplication.translate("FileEditWidget", u"Edit entries", None))
-        self.pswd_label.setText(QCoreApplication.translate("FileEditWidget", u"Password", None))
-        self.show_pswd_check_box.setText(QCoreApplication.translate("FileEditWidget", u"show", None))
         self.title_label.setText(QCoreApplication.translate("FileEditWidget", u"Title", None))
         self.username_label.setText(QCoreApplication.translate("FileEditWidget", u"Username", None))
         self.url_label.setText(QCoreApplication.translate("FileEditWidget", u"URL", None))
@@ -188,5 +193,9 @@ class Ui_FileEditWidget(object):
         self.delete_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"danger", None))
         self.add_button.setText(QCoreApplication.translate("FileEditWidget", u"Add", None))
         self.add_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"primary", None))
+        self.show_pswd_check_box.setText(QCoreApplication.translate("FileEditWidget", u"show", None))
+        self.generate_button.setText(QCoreApplication.translate("FileEditWidget", u"Generate", None))
+        self.generate_button.setProperty(u"variant", QCoreApplication.translate("FileEditWidget", u"secondary", None))
+        self.pswd_label.setText(QCoreApplication.translate("FileEditWidget", u"Password", None))
     # retranslateUi
 

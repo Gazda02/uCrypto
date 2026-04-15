@@ -25,7 +25,7 @@ class Ui_FileNewDialog(object):
     def setupUi(self, FileNewDialog):
         if not FileNewDialog.objectName():
             FileNewDialog.setObjectName(u"FileNewDialog")
-        FileNewDialog.resize(600, 383)
+        FileNewDialog.resize(810, 555)
         FileNewDialog.setBaseSize(QSize(600, 400))
         self.gridLayout_3 = QGridLayout(FileNewDialog)
         self.gridLayout_3.setObjectName(u"gridLayout_3")

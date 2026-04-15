@@ -24,7 +24,7 @@ class Ui_FileEditDialog(object):
     def setupUi(self, FileEditDialog):
         if not FileEditDialog.objectName():
             FileEditDialog.setObjectName(u"FileEditDialog")
-        FileEditDialog.resize(548, 391)
+        FileEditDialog.resize(772, 454)
         self.verticalLayout = QVBoxLayout(FileEditDialog)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.verticalLayout.setContentsMargins(8, 8, 8, 8)

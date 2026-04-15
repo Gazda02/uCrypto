@@ -24,7 +24,7 @@ class Ui_PswdGeneratortWidget(object):
     def setupUi(self, PswdGeneratortWidget):
         if not PswdGeneratortWidget.objectName():
             PswdGeneratortWidget.setObjectName(u"PswdGeneratortWidget")
-        PswdGeneratortWidget.resize(535, 530)
+        PswdGeneratortWidget.resize(547, 530)
         self.verticalLayout = QVBoxLayout(PswdGeneratortWidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.stackedWidget = QStackedWidget(PswdGeneratortWidget)
@@ -85,10 +85,10 @@ class Ui_PswdGeneratortWidget(object):
 
         self.horizontalLayout_3.addWidget(self.pswd_edit)
 
-        self.copy_button = QPushButton(self.password_generator_page)
-        self.copy_button.setObjectName(u"copy_button")
+        self.action_button = QPushButton(self.password_generator_page)
+        self.action_button.setObjectName(u"action_button")
 
-        self.horizontalLayout_3.addWidget(self.copy_button)
+        self.horizontalLayout_3.addWidget(self.action_button)
 
 
         self.gridLayout_2.addLayout(self.horizontalLayout_3, 2, 0, 1, 2)
@@ -138,7 +138,7 @@ class Ui_PswdGeneratortWidget(object):
         self.pswd_lenght_slider = QSlider(self.password_generator_page)
         self.pswd_lenght_slider.setObjectName(u"pswd_lenght_slider")
         self.pswd_lenght_slider.setMinimum(8)
-        self.pswd_lenght_slider.setMaximum(24)
+        self.pswd_lenght_slider.setMaximum(32)
         self.pswd_lenght_slider.setSliderPosition(12)
         self.pswd_lenght_slider.setOrientation(Qt.Orientation.Horizontal)
 
@@ -187,8 +187,8 @@ class Ui_PswdGeneratortWidget(object):
         self.lowercase_checkBox.setText(QCoreApplication.translate("PswdGeneratortWidget", u"Lower case", None))
         self.numbers_checkBox.setText(QCoreApplication.translate("PswdGeneratortWidget", u"Numbers", None))
         self.symbols_checkBox.setText(QCoreApplication.translate("PswdGeneratortWidget", u"Symbols", None))
-        self.copy_button.setText(QCoreApplication.translate("PswdGeneratortWidget", u"Copy", None))
-        self.copy_button.setProperty(u"variant", QCoreApplication.translate("PswdGeneratortWidget", u"primary", None))
+        self.action_button.setText(QCoreApplication.translate("PswdGeneratortWidget", u"Action", None))
+        self.action_button.setProperty(u"variant", QCoreApplication.translate("PswdGeneratortWidget", u"primary", None))
         self.pswd_label.setText(QCoreApplication.translate("PswdGeneratortWidget", u"Your password", None))
         self.pswd_lenght_label.setText(QCoreApplication.translate("PswdGeneratortWidget", u"Password lenght", None))
         self.seed_grupBox.setTitle(QCoreApplication.translate("PswdGeneratortWidget", u"Salt type", None))

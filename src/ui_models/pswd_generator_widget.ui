@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>535</width>
+    <width>547</width>
     <height>530</height>
    </rect>
   </property>
@@ -103,9 +103,9 @@
           <widget class="QLineEdit" name="pswd_edit"/>
          </item>
          <item>
-          <widget class="QPushButton" name="copy_button">
+          <widget class="QPushButton" name="action_button">
            <property name="text">
-            <string>Copy</string>
+            <string>Action</string>
            </property>
            <property name="variant" stdset="0">
             <string>primary</string>
@@ -207,7 +207,7 @@
             <number>8</number>
            </property>
            <property name="maximum">
-            <number>24</number>
+            <number>32</number>
            </property>
            <property name="sliderPosition">
             <number>12</number>
